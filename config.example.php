@@ -11,7 +11,7 @@ return [
     'return_days'    => 14,
 
     'shop_name'      => 'ZATYSHOK.IF.UA',
-    'shop_tagline'   => 'Скандинавський декор для дому',
+    'shop_tagline'   => 'Інтернет-магазин корисних товарів',
     'shop_logo'      => '✨',
     'footer_lines'   => [
         'Графік роботи call-центру: Пн–Нд з 09:00 до 21:00',
