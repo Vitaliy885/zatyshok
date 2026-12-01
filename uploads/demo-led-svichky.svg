@@ -1,0 +1,26 @@
+<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+  <style>@keyframes f{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.12)}} .fl{animation:f 2.4s infinite ease-in-out;transform-box:fill-box;transform-origin:50% 100%}</style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B1B17"/><stop offset="1" stop-color="#14100E"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stop-color="#F4A261" stop-opacity="0.35"/><stop offset="1" stop-color="#F4A261" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#E9DCC6"/><stop offset="0.5" stop-color="#FFF8EC"/><stop offset="1" stop-color="#D9C7AA"/></linearGradient>
+    <radialGradient id="flame" cx="0.5" cy="0.7" r="0.6"><stop offset="0" stop-color="#FFF6D5"/><stop offset="0.5" stop-color="#FFD166"/><stop offset="1" stop-color="#F4A261" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="440" height="440" fill="url(#bg)"/><rect width="440" height="440" fill="url(#glow)"/>
+  <ellipse cx="220" cy="370" rx="170" ry="18" fill="#000" opacity="0.35"/>
+  <g>
+    <rect x="70" y="220" width="80" height="150" rx="10" fill="url(#wax)"/><ellipse cx="110" cy="220" rx="40" ry="9" fill="#F6EBDA"/>
+    <rect x="180" y="160" width="80" height="210" rx="10" fill="url(#wax)"/><ellipse cx="220" cy="160" rx="40" ry="9" fill="#F6EBDA"/>
+    <rect x="290" y="250" width="80" height="120" rx="10" fill="url(#wax)"/><ellipse cx="330" cy="250" rx="40" ry="9" fill="#F6EBDA"/>
+  </g>
+  <g>
+    <circle cx="110" cy="185" r="38" fill="url(#flame)" opacity="0.6"/><circle cx="220" cy="125" r="42" fill="url(#flame)" opacity="0.6"/><circle cx="330" cy="215" r="38" fill="url(#flame)" opacity="0.6"/>
+    <path class="fl" d="M110 214 C96 200 102 184 110 168 C118 184 124 200 110 214Z" fill="#FFD166"/>
+    <path class="fl" d="M220 154 C205 139 211 121 220 104 C229 121 235 139 220 154Z" fill="#FFD166"/>
+    <path class="fl" d="M330 244 C316 230 322 214 330 198 C338 214 344 230 330 244Z" fill="#FFD166"/>
+    <path d="M110 212 C104 205 106 196 110 188 C114 196 116 205 110 212Z" fill="#FFF6D5"/>
+    <path d="M220 152 C214 144 216 134 220 126 C224 134 226 144 220 152Z" fill="#FFF6D5"/>
+    <path d="M330 242 C324 235 326 226 330 218 C334 226 336 235 330 242Z" fill="#FFF6D5"/>
+  </g>
+  <g opacity="0.85"><path d="M30 400 Q90 350 150 405" stroke="#1B4332" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="60" cy="372" r="8" fill="#C1121F"/><circle cx="78" cy="386" r="6" fill="#D90429"/></g>
+</svg>

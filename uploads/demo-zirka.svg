@@ -1,0 +1,15 @@
+<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+  <style>@keyframes g{0%,100%{opacity:1}50%{opacity:.75}} .gl{animation:g 3s infinite ease-in-out}</style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#020617"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5"><stop offset="0" stop-color="#FFD166" stop-opacity="0.4"/><stop offset="1" stop-color="#FFD166" stop-opacity="0"/></radialGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.6" stop-color="#FFD166"/><stop offset="1" stop-color="#E9A23B"/></linearGradient>
+  </defs>
+  <rect width="440" height="440" fill="url(#bg)"/><rect width="440" height="440" fill="url(#glow)" class="gl"/>
+  <path d="M220 300 L170 440 L270 440 Z" fill="#14532D"/><path d="M220 330 L150 440 L290 440 Z" fill="#166534" opacity="0.9"/>
+  <rect x="212" y="270" width="16" height="50" rx="4" fill="#94A3B8"/>
+  <path d="M220 70 L249 147 L331 150 L267 201 L289 280 L220 235 L151 280 L173 201 L109 150 L191 147 Z" fill="url(#st)" stroke="#FFF7D6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M220 70 L249 147 L220 180 Z M331 150 L267 201 L220 180 Z M289 280 L220 235 L220 180 Z M151 280 L173 201 L220 180 Z M109 150 L191 147 L220 180 Z" fill="#FFFFFF" opacity="0.18"/>
+  <g fill="#E0F2FE"><circle cx="80" cy="80" r="3"/><circle cx="360" cy="60" r="2.5"/><circle cx="380" cy="190" r="3"/><circle cx="60" cy="230" r="2"/><circle cx="330" cy="330" r="2.5"/><circle cx="100" cy="340" r="2"/></g>
+  <g fill="#FFD166" class="gl"><path d="M360 110 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M85 150 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
+</svg>

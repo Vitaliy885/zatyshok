@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скандинавська дерев'яна LED-гірлянда «Зимова казка» — Затишок у кожен дім</title>
+    <meta name="description" content="Створіть магічну новорічну атмосферу без електрики! Дерев'яна світлодіодна гірлянда з будиночками та оленями. Оплата при отриманні.">
+    
+    <!-- Підключення сучасних шрифтів (Montserrat для заголовків, Inter для тексту) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           МОДУЛЬНА СИСТЕМА ТЕМИ (ЗМІНЮЙТЕ КОЛЬОРИ ПІД БУДЬ-ЯКИЙ ТОВАР ТУТ)
+           ===================================================================== */
+        :root {
+            /* Тема за замовчуванням: Новорічний / Теплий затишок */
+            --bg-main: #FAF7F2;          /* Основний теплий кремовий фон */
+            --bg-card: #FFFFFF;          /* Фон карток товару та відгуків */
+            --bg-subtle: #F2ECE1;        /* Додатковий м'який фон для акцентів */
+            
+            --primary-color: #1B4332;    /* Глибокий хвойний зелений (довіра, преміум) */
+            --primary-hover: #122E22;
+            
+            --accent-color: #C1121F;     /* Святковий червоний (кнопки дії, знижки) */
+            --accent-hover: #9E0E18;
+            
+            --glow-color: #F4A261;       /* Тепле золоте сяйво LED-вогників */
+            --text-main: #1F2421;        /* Основний темний текст (високий контраст) */
+            --text-muted: #5C6660;       /* Другорядний текст */
+            --border-color: #E5DEC9;     /* Колір рамок */
+        }
+
+        /* Альтернативна тема 2: Мінімалізм / Техніка (для демонстрації універсальності) */
+        [data-theme="tech"] {
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #EFF6FF;
+            --primary-color: #0F172A;
+            --primary-hover: #1E293B;
+            --accent-color: #2563EB;
+            --accent-hover: #1D4ED8;
+            --glow-color: #38BDF8;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --border-color: #E2E8F0;
+        }
+
+        /* Альтернативна тема 3: Еко / Дім та догляд */
+        [data-theme="eco"] {
+            --bg-main: #F6F7F4;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #EAECE6;
+            --primary-color: #3A5A40;
+            --primary-hover: #2D4732;
+            --accent-color: #BC6C25;
+            --accent-hover: #9C571B;
+            --glow-color: #DDA15E;
+            --text-main: #283618;
+            --text-muted: #606C38;
+            --border-color: #DAD7CD;
+        }
+
+        /* Застосування CSS-змінних до класів */
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .bg-theme-main { background-color: var(--bg-main); }
+        .bg-theme-card { background-color: var(--bg-card); }
+        .bg-theme-subtle { background-color: var(--bg-subtle); }
+        .bg-theme-primary { background-color: var(--primary-color); }
+        .bg-theme-accent { background-color: var(--accent-color); }
+        .hover\:bg-theme-accent-hover:hover { background-color: var(--accent-hover); }
+        
+        .text-theme-main { color: var(--text-main); }
+        .text-theme-muted { color: var(--text-muted); }
+        .text-theme-primary { color: var(--primary-color); }
+        .text-theme-accent { color: var(--accent-color); }
+        .border-theme { border-color: var(--border-color); }
+        .border-theme-accent { border-color: var(--accent-color); }
+
+        /* Анімація теплого мерехтіння гірлянди */
+        @keyframes warmGlow {
+            0%, 100% { filter: drop-shadow(0 0 12px rgba(244, 162, 97, 0.85)); opacity: 1; }
+            50% { filter: drop-shadow(0 0 22px rgba(255, 209, 102, 1)); opacity: 0.92; }
+        }
+
+        .reindeer-glow {
+            animation: warmGlow 3s infinite ease-in-out;
+        }
+
+        /* Пульсація головної кнопки CTA для залучення уваги */
+        @keyframes pulseShadow {
+            0% { box-shadow: 0 0 0 0 rgba(193, 18, 31, 0.45); }
+            70% { box-shadow: 0 0 0 12px rgba(193, 18, 31, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(193, 18, 31, 0); }
+        }
+
+        .btn-cta-pulse {
+            animation: pulseShadow 2.2s infinite;
+        }
+
+        /* Приховування скролбару для горизонтальних елементів */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased pb-20 md:pb-0 selection:bg-amber-200 selection:text-stone-900">
+
+    <!-- =====================================================================
+         1. ВЕРХНІЙ АКЦІЙНИЙ БАНЕР (ТЕРМІНОВІСТЬ ТА ОФЕР)
+         ===================================================================== -->
+    <div class="bg-theme-primary text-white text-xs sm:text-sm py-2.5 px-3 text-center font-medium tracking-wide sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span>🎄 <strong>Новорічний розпродаж:</strong> Знижка <span class="bg-amber-400 text-stone-900 font-bold px-1.5 py-0.5 rounded">-35%</span> + Подарунок від 2 шт.</span>
+            <span class="hidden sm:inline opacity-60">|</span>
+            <span class="underline decoration-amber-400">Відправка сьогодні без передоплати</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ШАПКА САЙТУ (МІНІМАЛІСТИЧНА, ЩОБ НЕ ВІДВОЛІКАТИ ВІД ПОКУПКИ)
+         ===================================================================== -->
+    <header class="border-b border-theme bg-theme-card/80 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-theme-primary text-white flex items-center justify-center font-heading font-bold text-lg shadow-sm">
+                    ✨
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-base sm:text-lg tracking-tight block leading-none" id="brand-name">ZATYSHOK.UA</span>
+                    <span class="text-[11px] text-theme-muted block mt-0.5">Скандинавський декор для дому</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>а
+                    В наявності (залишилось 14 шт.)
+                </div>
+                <a href="#order-section" class="text-xs sm:text-sm font-semibold text-theme-primary hover:underline">
+                    Оформити замовлення →
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. ГОЛОВНИЙ ЕКРАН (HERO SECTION) — ПЕРШИЙ КОНТАКТ ТА ОФЕР
+         ===================================================================== -->
+    <main>
+        <section class="pt-5 pb-10 sm:pt-10 sm:pb-14 px-4">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 items-center">
+                
+                <!-- Візуал товару (Ліва / Верхня колонка) -->
+                <div class="md:col-span-6 relative">
+                    <!-- Бейдж Хіт сезону -->
+                    <div class="absolute top-3 left-3 z-20 flex flex-col gap-1.5">
+                        <span class="bg-theme-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                            🔥 Хіт сезону 2026
+                        </span>
+                        <span class="bg-white/95 backdrop-blur text-stone-800 text-xs font-semibold px-3 py-1 rounded-full shadow-sm border border-stone-200">
+                            🔋 Працює без світла (від батарейок)
+                        </span>
+                    </div>
+
+                    <!-- Контейнер зображення товару -->
+                    <!-- 
+                        ПОРАДА ДЛЯ ВЛАСНИКА МАГАЗИНУ: 
+                        Щоб вставити своє фото (наприклад, image_45c1ec.jpg), замініть блок <div id="custom-product-art"> 
+                        на тег: <img src="ВАШЕ_ФОТО.jpg" alt="Дерев'яна гірлянда" class="w-full h-full object-cover">
+                    -->
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl border-2 border-theme bg-gradient-to-br from-[#2B1B17] via-[#1F1614] to-[#121A16] aspect-square flex items-center justify-center p-4 group">
+                        
+                        <!-- Атмосферне золоте підсвічування на фоні -->
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(244,162,97,0.28)_0%,transparent_70%)] pointer-events-none"></div>
+
+                        <!-- Деталізована ілюстрація вашого товару (червоні дерев'яні будиночки з оленями, що світяться) -->
+                        <div id="custom-product-art" class="w-full h-full flex items-center justify-center relative">
+                            <svg viewBox="0 0 400 400" class="w-full h-full max-w-[360px] drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Хвойні гілки на фоні для атмосфери -->
+                                <g opacity="0.85">
+                                    <path d="M20,360 Q90,310 150,370" stroke="#1B4332" stroke-width="18" stroke-linecap="round" fill="none"/>
+                                    <path d="M380,60 Q310,110 260,50" stroke="#1B4332" stroke-width="18" stroke-linecap="round" fill="none"/>
+                                    <circle cx="330" cy="75" r="9" fill="#C1121F"/>
+                                    <circle cx="350" cy="92" r="7" fill="#D90429"/>
+                                    <circle cx="315" cy="95" r="8" fill="#C1121F"/>
+                                </g>
+
+                                <!-- Сріблястий провід гірлянди -->
+                                <path d="M 30 130 C 110 40, 180 180, 230 95 C 280 20, 330 160, 375 230 C 310 310, 210 250, 140 315 C 80 360, 40 280, 75 220" 
+                                      fill="none" stroke="#E2E8F0" stroke-width="3" stroke-opacity="0.75"/>
+                                <path d="M 35 135 C 115 45, 185 185, 235 100 C 285 25, 335 165, 380 235" 
+                                      fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                                <!-- БУДИНОЧОК №1 (Верхній правий — центральний фокус) -->
+                                <g transform="translate(215, 75) rotate(6)">
+                                    <!-- Світіння зсередини -->
+                                    <rect x="14" y="42" width="76" height="84" rx="4" fill="#FFB703" opacity="0.45" class="reindeer-glow"/>
+                                    <!-- Червоний дерев'яний корпус -->
+                                    <polygon points="52,8 94,45 94,126 10,126 10,45" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+                                    <!-- Текстура дерева -->
+                                    <line x1="18" y1="50" x2="18" y2="122" stroke="#991B1B" stroke-width="1.5"/>
+                                    <line x1="86" y1="50" x2="86" y2="122" stroke="#991B1B" stroke-width="1.5"/>
+                                    <!-- Білий дерев'яний дах -->
+                                    <polyline points="2,50 52,5 102,50" fill="none" stroke="#FAF7F2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- Декоративні шурупи по кутах як на фото -->
+                                    <circle cx="20" cy="116" r="2.2" fill="#CBD5E1"/>
+                                    <circle cx="84" cy="116" r="2.2" fill="#CBD5E1"/>
+                                    <!-- Виріз Оленя та зірочок (Тепле LED світло) -->
+                                    <g class="reindeer-glow" fill="#FEF08A">
+                                        <!-- Зірочки -->
+                                        <polygon points="52,32 54,37 59,37 55,40 56,45 52,42 48,45 49,40 45,37 50,37"/>
+                                        <circle cx="32" cy="54" r="2.5"/>
+                                        <circle cx="72" cy="52" r="2.5"/>
+                                        <circle cx="30" cy="96" r="2"/>
+                                        <!-- Силует оленя -->
+                                        <path d="M40,98 L40,83 L36,83 L36,98 L32,98 L33,77 C33,73 37,71 42,71 L54,71 L57,60 L53,55 L55,53 L59,57 L62,52 L64,53 L62,59 L67,62 L65,65 L60,64 L59,74 C62,75 64,78 64,82 L66,98 L62,98 L60,84 L55,84 L55,98 L51,98 L51,83 L44,83 L44,98 Z"/>
+                                    </g>
+                                </g>
+
+                                <!-- БУДИНОЧОК №2 (Лівий центральний) -->
+                                <g transform="translate(55, 135) rotate(-14)">
+                                    <polygon points="48,8 88,42 88,118 8,118 8,42" fill="#C1121F" stroke="#7F1D1D" stroke-width="2"/>
+                                    <polyline points="1,47 48,5 95,47" fill="none" stroke="#FAF7F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="17" cy="109" r="2" fill="#CBD5E1"/>
+                                    <circle cx="79" cy="109" r="2" fill="#CBD5E1"/>
+                                    <g class="reindeer-glow" fill="#FDE047">
+                                        <circle cx="48" cy="36" r="3"/>
+                                        <circle cx="30" cy="52" r="2"/>
+                                        <circle cx="67" cy="50" r="2"/>
+                                        <path d="M37,92 L37,78 L33,78 L33,92 L29,92 L30,72 C30,68 34,66 39,66 L50,66 L53,56 L49,51 L51,49 L55,53 L58,48 L60,49 L58,55 L62,58 L60,61 L56,60 L55,69 C58,70 60,73 60,77 L62,92 L58,92 L56,79 L51,79 L51,92 L47,92 L47,78 L41,78 L41,92 Z"/>
+                                    </g>
+                                </g>
+
+                                <!-- БУДИНОЧОК №3 (Нижній правий) -->
+                                <g transform="translate(245, 220) rotate(-8)">
+                                    <polygon points="48,8 88,42 88,118 8,118 8,42" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+                                    <polyline points="1,47 48,5 95,47" fill="none" stroke="#FAF7F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="17" cy="109" r="2" fill="#CBD5E1"/>
+                                    <circle cx="79" cy="109" r="2" fill="#CBD5E1"/>
+                                    <g class="reindeer-glow" fill="#FEF08A">
+                                        <circle cx="48" cy="36" r="3"/>
+                                        <circle cx="30" cy="52" r="2"/>
+                                        <circle cx="67" cy="50" r="2"/>
+                                        <path d="M37,92 L37,78 L33,78 L33,92 L29,92 L30,72 C30,68 34,66 39,66 L50,66 L53,56 L49,51 L51,49 L55,53 L58,48 L60,49 L58,55 L62,58 L60,61 L56,60 L55,69 C58,70 60,73 60,77 L62,92 L58,92 L56,79 L51,79 L51,92 L47,92 L47,78 L41,78 L41,92 Z"/>
+                                    </g>
+                                </g>
+
+                                <!-- БУДИНОЧОК №4 (Нижній лівий) -->
+                                <g transform="translate(115, 255) rotate(12)">
+                                    <polygon points="45,8 82,40 82,110 8,110 8,40" fill="#C1121F" stroke="#7F1D1D" stroke-width="2"/>
+                                    <polyline points="2,44 45,5 88,44" fill="none" stroke="#FAF7F2" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="16" cy="101" r="2" fill="#CBD5E1"/>
+                                    <circle cx="74" cy="101" r="2" fill="#CBD5E1"/>
+                                    <g class="reindeer-glow" fill="#FDE047">
+                                        <circle cx="45" cy="34" r="2.8"/>
+                                        <path d="M35,86 L35,73 L31,73 L31,86 L28,86 L29,67 C29,64 32,62 37,62 L47,62 L50,53 L46,48 L48,46 L51,50 L54,46 L56,47 L54,52 L58,55 L56,57 L52,56 L51,65 C54,66 56,68 56,72 L58,86 L54,86 L52,74 L48,74 L48,86 L44,86 L44,73 L38,73 L38,86 Z"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Нижня підказка на фото -->
+                        <div class="absolute bottom-3 left-3 right-3 bg-black/60 backdrop-blur-md text-white text-xs px-3.5 py-2 rounded-xl flex items-center justify-between border border-white/15">
+                            <span>✨ Тепле біле світло (2700K)</span>
+                            <span class="text-amber-300 font-semibold">10 будиночків • 2 метри</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Офер та конверсійний блок (Права / Нижня колонка) -->
+                <div class="md:col-span-6 space-y-5">
+                    <!-- Рейтинг покупців -->
+                    <div class="inline-flex items-center gap-2 bg-theme-card border border-theme px-3 py-1.5 rounded-full shadow-xs">
+                        <div class="flex text-amber-400 text-sm">★★★★★</div>
+                        <span class="text-xs font-semibold">4.9 / 5</span>
+                        <span class="text-xs text-theme-muted">(148 відгуків)</span>
+                    </div>
+
+                    <!-- Головний заголовок (Ціннісна пропозиція) -->
+                    <h1 class="font-heading font-extrabold text-2xl sm:text-4xl leading-tight tracking-tight">
+                        Скандинавська дерев'яна LED-гірлянда <span class="text-theme-accent">«Зимова казка»</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-theme-muted leading-relaxed">
+                        Створіть затишну новорічну атмосферу в домі навіть під час відключень світла. Натуральне пофарбоване дерево, м'яке тепле сяйво оленів та повна автономність від батарейок.
+                    </p>
+
+                    <!-- 3 швидкі переваги (Пілюлі) -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-theme-subtle px-3 py-1.5 rounded-lg border border-theme">
+                            🌲 Натуральне дерево
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-theme-subtle px-3 py-1.5 rounded-lg border border-theme">
+                            ❄️ Не нагрівається (безпечно дітям)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-theme-subtle px-3 py-1.5 rounded-lg border border-theme">
+                            📦 Оплата на пошті
+                        </span>
+                    </div>
+
+                    <!-- Ціновий блок -->
+                    <div class="bg-theme-card border-2 border-theme rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div class="flex items-end justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-theme-muted uppercase font-semibold tracking-wider block">Акційна ціна сьогодні:</span>
+                                <div class="flex items-baseline gap-2.5 mt-1">
+                                    <span class="font-heading font-extrabold text-3xl sm:text-4xl text-theme-accent">349 грн</span>
+                                    <span class="text-base sm:text-lg text-theme-muted line-through font-medium">540 грн</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md">
+                                    Вигода 191 грн
+                                </span>
+                                <span class="block text-[11px] text-theme-muted mt-1">До кінця акції: <strong id="countdown-timer" class="text-theme-main font-mono">04:59:12</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Головна кнопка CTA -->
+                        <a href="#order-section" class="mt-4 w-full bg-theme-accent hover:bg-theme-accent-hover text-white font-heading font-bold text-base sm:text-lg py-4 px-6 rounded-xl shadow-lg btn-cta-pulse flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                            <span>Замовити зі знижкою -35%</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+
+                        <p class="text-center text-xs text-theme-muted mt-2.5 flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Жодних передоплат — оглядаєте товар на Новій Пошті
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. ЕМОЦІЙНІ ТА ПРАКТИЧНІ ПЕРЕВАГИ (4 КАРТКИ)
+             ===================================================================== -->
+        <section class="py-10 px-4 bg-theme-subtle border-y border-theme">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl">Чому цю гірлянду обирають для подарунка та дому?</h2>
+                    <p class="text-sm text-theme-muted mt-2">На відміну від дешевих пластикових гірлянд, дерев'яні будиночки виглядають стильно навіть вдень, коли вимкнені.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Картка 1 -->
+                    <div class="bg-theme-card p-5 rounded-2xl border border-theme shadow-xs">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-3.5">
+                            🕯️
+                        </div>
+                        <h3 class="font-heading font-bold text-base mb-1.5">Світло без розетки</h3>
+                        <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+                            Працює від 2 пальчикових батарейок (AA). Коли вимикають світло, кімната наповнюється м'яким золотим затишком.
+                        </p>
+                    </div>
+
+                    <!-- Картка 2 -->
+                    <div class="bg-theme-card p-5 rounded-2xl border border-theme shadow-xs">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-3.5">
+                            🪵
+                        </div>
+                        <h3 class="font-heading font-bold text-base mb-1.5">Натуральне дерево</h3>
+                        <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+                            Акуратне лазерне різьблення, приємна текстура деревини, білі дахи та насичений святковий колір без запаху пластику.
+                        </p>
+                    </div>
+
+                    <!-- Картка 3 -->
+                    <div class="bg-theme-card p-5 rounded-2xl border border-theme shadow-xs">
+                        <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl mb-3.5">
+                            🧸
+                        </div>
+                        <h3 class="font-heading font-bold text-base mb-1.5">100% безпека</h3>
+                        <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+                            Світлодіоди не нагріваються, а напруга безпечна. Можна сміливо вішати в дитячій кімнаті, на ялинку або поруч із шторами.
+                        </p>
+                    </div>
+
+                    <!-- Картка 4 -->
+                    <div class="bg-theme-card p-5 rounded-2xl border border-theme shadow-xs">
+                        <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-3.5">
+                            🎁
+                        </div>
+                        <h3 class="font-heading font-bold text-base mb-1.5">Готова ідея подарунка</h3>
+                        <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+                            Універсальний презент на Святого Миколая, Різдво чи Новий рік для близьких, колег або вчителів.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. ХАРАКТЕРИСТИКИ ТА КОМПЛЕКТАЦІЯ (ЧИСТИЙ СКАНОВАНИЙ БЛОК)
+             ===================================================================== -->
+        <section class="py-10 px-4">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-center mb-6">Характеристики та комплектація</h2>
+                
+                <div class="bg-theme-card rounded-2xl border border-theme overflow-hidden shadow-xs">
+                    <div class="divide-y divide-stone-200/70 text-sm">
+                        <div class="flex justify-between py-3.5 px-5">
+                            <span class="text-theme-muted">Матеріал будиночків</span>
+                            <span class="font-semibold text-right">Натуральне дерево (фарбоване)</span>
+                        </div>
+                        <div class="flex justify-between py-3.5 px-5 bg-theme-subtle/40">
+                            <span class="text-theme-muted">Довжина гірлянди</span>
+                            <span class="font-semibold text-right">2 метри (10 будиночків)</span>
+                        </div>
+                        <div class="flex justify-between py-3.5 px-5">
+                            <span class="text-theme-muted">Розмір одного будиночка</span>
+                            <span class="font-semibold text-right">6.5 × 5 × 4 см</span>
+                        </div>
+                        <div class="flex justify-between py-3.5 px-5 bg-theme-subtle/40">
+                            <span class="text-theme-muted">Колір світіння</span>
+                            <span class="font-semibold text-right text-amber-600">Теплий білий (2700К)</span>
+                        </div>
+                        <div class="flex justify-between py-3.5 px-5">
+                            <span class="text-theme-muted">Живлення</span>
+                            <span class="font-semibold text-right">2 батарейки типу AA (автономно)</span>
+                        </div>
+                        <div class="flex justify-between py-3.5 px-5 bg-theme-subtle/40">
+                            <span class="text-theme-muted">Провід</span>
+                            <span class="font-semibold text-right">Прозорий гнучкий силікон</span>
+                        </div>
+                    </div>
+                    <div class="bg-theme-primary/5 p-4 px-5 border-t border-theme flex items-center gap-3">
+                        <span class="text-xl">🔋</span>
+                        <p class="text-xs sm:text-sm text-theme-main">
+                            <strong>Бонус від магазину:</strong> Додаємо комплект свіжих батарейок у подарунок, щоб ви змогли перевірити та увімкнути гірлянду одразу на пошті!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. ВІДГУКИ ПОКУПЦІВ (СОЦІАЛЬНИЙ ДОКАЗ)
+             ===================================================================== -->
+        <section class="py-10 px-4 bg-theme-subtle border-y border-theme">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl">Реальні відгуки наших покупців</h2>
+                    <p class="text-sm text-theme-muted mt-1">Більше 500 українських сімей вже прикрасили свої оселі</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Відгук 1 -->
+                    <div class="bg-theme-card p-5 rounded-2xl border border-theme shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex text-amber-400 text-sm">★★★★★</div>
+                                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Підтверджена покупка</span>
+                            </div>
+                            <p class="text-sm text-theme-main leading-relaxed mb-4">
+                                «Замовляла одразу 2 штуки — на вікно у вітальню та в дитячу. Дуже виручають вечорами, коли немає світла! Світять м'яко, не ріжуть очі, а самі будиночки зроблені з дерева дуже акуратно.»
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2.5 pt-3 border-t border-theme">
+                            <div class="w-8 h-8 rounded-full bg-theme-primary text-white font-bold text-xs flex items-center justify-center">ОК</div>
+                            <div>
+                                <div class="text-xs font-bold">Олена Коваленко</div>
+                                <div class="text-[11px] text-theme-muted">м. Київ • Комплект 2 шт.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Відгук 2 -->
+                    <div class="bg-theme-card p-5 rounded-2xl border border-theme shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex text-amber-400 text-sm">★★★★★</div>
+                                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Підтверджена покупка</span>
+                            </div>
+                            <p class="text-sm text-theme-main leading-relaxed mb-4">
+                                «Дякую за швидку відправку, на наступний день вже забрав на Новій Пошті. Окреме дякую за батарейки в комплекті, перевірив прямо у відділенні. Дружина в захваті, виглядає значно дорожче своєї ціни.»
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2.5 pt-3 border-t border-theme">
+                            <div class="w-8 h-8 rounded-full bg-theme-accent text-white font-bold text-xs flex items-center justify-center">АМ</div>
+                            <div>
+                                <div class="text-xs font-bold">Андрій Мельник</div>
+                                <div class="text-[11px] text-theme-muted">м. Львів • Комплект 1 шт.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Відгук 3 -->
+                    <div class="bg-theme-card p-5 rounded-2xl border border-theme shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex text-amber-400 text-sm">★★★★★</div>
+                                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Підтверджена покупка</span>
+                            </div>
+                            <p class="text-sm text-theme-main leading-relaxed mb-4">
+                                «Брала на подарунки хрещеникам і собі на полицю. Олені так гарно просвічуються, одразу новорічний настрій з'явився. Провід прозорий, його майже не помітно на фоні ялинки.»
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2.5 pt-3 border-t border-theme">
+                            <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">ІС</div>
+                            <div>
+                                <div class="text-xs font-bold">Ірина Савченко</div>
+                                <div class="text-[11px] text-theme-muted">м. Вінниця • Комплект 3 шт.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. ЯК МИ ПРАЦЮЄМО (3 ПРОСТІ КРОКИ — ЗНЯТТЯ СТРАХУ ПОКУПКИ)
+             ===================================================================== -->
+        <section class="py-10 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-center mb-8">Доставка та оплата без ризиків</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div class="text-center p-4">
+                        <div class="w-12 h-12 rounded-full bg-theme-primary text-white font-heading font-bold text-lg flex items-center justify-center mx-auto mb-3 shadow-md">1</div>
+                        <h3 class="font-heading font-bold text-base mb-1">Заявка за 30 секунд</h3>
+                        <p class="text-xs sm:text-sm text-theme-muted">Обираєте потрібну кількість та вказуєте лише ім'я і телефон.</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-12 h-12 rounded-full bg-theme-primary text-white font-heading font-bold text-lg flex items-center justify-center mx-auto mb-3 shadow-md">2</div>
+                        <h3 class="font-heading font-bold text-base mb-1">Швидка відправка</h3>
+                        <p class="text-xs sm:text-sm text-theme-muted">Менеджер уточнює відділення Нової Пошти або Укрпошти. Відправка в день замовлення.</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-12 h-12 rounded-full bg-theme-accent text-white font-heading font-bold text-lg flex items-center justify-center mx-auto mb-3 shadow-md">3</div>
+                        <h3 class="font-heading font-bold text-base mb-1">Оплата при отриманні</h3>
+                        <p class="text-xs sm:text-sm text-theme-muted">Оглядаєте та вмикаєте гірлянду у відділенні, і лише потім оплачуєте.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. КОНВЕРСІЙНА ФОРМА ЗАМОВЛЕННЯ + ВИБІР КОМПЛЕКТІВ (UPSELL)
+             ===================================================================== -->
+        <section id="order-section" class="py-10 px-4 bg-theme-primary text-white scroll-mt-10">
+            <div class="max-w-2xl mx-auto bg-theme-card text-theme-main rounded-3xl p-5 sm:p-8 shadow-2xl border border-theme">
+                
+                <div class="text-center mb-6">
+                    <span class="inline-block bg-rose-100 text-theme-accent text-xs font-bold uppercase px-3 py-1 rounded-full mb-2">
+                        Знижка -35% діє сьогодні
+                    </span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl">Оформити замовлення</h2>
+                    <p class="text-xs sm:text-sm text-theme-muted mt-1">Оберіть вигідний комплект та заповніть контактні дані</p>
+                </div>
+
+                <form id="checkout-form" class="space-y-5" novalidate>
+                    
+                    <!-- Крок 1: Інтерактивний вибір комплекту (Підвищення середнього чека) -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-theme-muted mb-2.5">
+                            1. Оберіть комплект (чим більше — тим вигідніше):
+                        </label>
+                        
+                        <div class="space-y-2.5" id="bundle-options">
+                            <!-- Варіант 1 -->
+                            <label class="bundle-card relative flex items-center justify-between p-3.5 sm:p-4 rounded-xl border-2 border-theme cursor-pointer transition-all hover:border-stone-400">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="bundle" value="1" data-price="349" data-old="540" data-label="1 шт. (Базовий набір)" class="w-5 h-5 accent-red-700">
+                                    <div>
+                                        <span class="font-heading font-bold text-sm sm:text-base block">1 шт. — Базовий набір</span>
+                                        <span class="text-xs text-theme-muted">+ Батарейки у подарунок</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-heading font-extrabold text-base sm:text-lg block">349 грн</span>
+                                    <span class="text-xs text-theme-muted line-through">540 грн</span>
+                                </div>
+                            </label>
+
+                            <!-- Варіант 2 (Рекомендований ХІТ — обрано за замовчуванням для максимізації прибутку) -->
+                            <label class="bundle-card relative flex items-center justify-between p-3.5 sm:p-4 rounded-xl border-2 border-theme-accent bg-rose-50/40 cursor-pointer transition-all shadow-xs">
+                                <span class="absolute -top-2.5 right-3 bg-theme-accent text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full shadow-xs">
+                                    ⭐ Найчастіше обирають
+                                </span>
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="bundle" value="2" data-price="629" data-old="1080" data-label="2 шт. (Для вікна та ялинки)" checked class="w-5 h-5 accent-red-700">
+                                    <div>
+                                        <span class="font-heading font-bold text-sm sm:text-base block">2 шт. — Для вікна та ялинки</span>
+                                        <span class="text-xs text-emerald-700 font-semibold">Економія 451 грн + 2 набори батарейок</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-heading font-extrabold text-base sm:text-lg text-theme-accent block">629 грн</span>
+                                    <span class="text-xs text-theme-muted line-through">1080 грн</span>
+                                </div>
+                            </label>
+
+                            <!-- Варіант 3 -->
+                            <label class="bundle-card relative flex items-center justify-between p-3.5 sm:p-4 rounded-xl border-2 border-theme cursor-pointer transition-all hover:border-stone-400">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="bundle" value="3" data-price="899" data-old="1620" data-label="3 шт. (Максимальний затишок)" class="w-5 h-5 accent-red-700">
+                                    <div>
+                                        <span class="font-heading font-bold text-sm sm:text-base block">3 шт. — Собі та на подарунок</span>
+                                        <span class="text-xs text-emerald-700 font-semibold">Всього 299 грн/шт + Безкоштовна доставка</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-heading font-extrabold text-base sm:text-lg block">899 грн</span>
+                                    <span class="text-xs text-theme-muted line-through">1620 грн</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Крок 2: Контактні дані (Мінімум полів = висока конверсія) -->
+                    <div class="space-y-3.5 pt-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-theme-muted">
+                            2. Ваші контактні дані для відправки:
+                        </label>
+
+                        <div>
+                            <label for="customer-name" class="block text-xs font-semibold mb-1">Ваше ім'я та прізвище *</label>
+                            <input type="text" id="customer-name" required placeholder="Наприклад: Олена Коваленко" 
+                                   class="w-full px-4 py-3.5 rounded-xl border border-theme bg-theme-main/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 text-sm sm:text-base transition-all">
+                        </div>
+
+                        <div>
+                            <label for="customer-phone" class="block text-xs font-semibold mb-1">Номер телефону (Viber / Telegram) *</label>
+                            <input type="tel" id="customer-phone" required placeholder="+38 (0__) ___-__-__" 
+                                   class="w-full px-4 py-3.5 rounded-xl border border-theme bg-theme-main/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 text-sm sm:text-base transition-all">
+                        </div>
+
+                        <div>
+                            <label for="customer-email" class="block text-xs font-semibold mb-1">Email <span class="font-normal text-theme-muted">(необов'язково — надішлемо підтвердження)</span></label>
+                            <input type="email" id="customer-email" placeholder="olena@gmail.com" autocomplete="email"
+                                   class="w-full px-4 py-3.5 rounded-xl border border-theme bg-theme-main/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 text-sm sm:text-base transition-all">
+                        </div>
+
+                        <!-- Пастка для ботів: людина це поле не бачить -->
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+                        <div>
+                            <label for="delivery-service" class="block text-xs font-semibold mb-1">Спосіб доставки</label>
+                            <select id="delivery-service" class="w-full px-4 py-3.5 rounded-xl border border-theme bg-theme-main/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/30 text-sm sm:text-base">
+                                <option value="Нова Пошта (Оплата при отриманні)">🚚 Нова Пошта (1-2 дні, оплата при отриманні)</option>
+                                <option value="Укрпошта Експрес">📮 Укрпошта Експрес (оплата при отриманні)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Повідомлення про помилку валідації (замість alert) -->
+                    <div id="form-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm p-3 rounded-xl font-medium">
+                        Будь ласка, введіть ваше ім'я та коректний номер телефону, щоб менеджер міг зв'язатися з вами.
+                    </div>
+
+                    <!-- Підсумок до оплати -->
+                    <div class="bg-theme-subtle p-4 rounded-xl flex items-center justify-between border border-theme">
+                        <div>
+                            <span class="text-xs text-theme-muted block">До сплати при отриманні:</span>
+                            <span id="summary-bundle-name" class="text-xs font-semibold">2 шт. (Для вікна та ялинки)</span>
+                        </div>
+                        <div class="text-right">
+                            <span id="summary-total-price" class="font-heading font-extrabold text-2xl text-theme-accent">629 грн</span>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка відправки -->
+                    <button type="submit" id="submit-btn" class="w-full disabled:opacity-60 disabled:cursor-wait bg-theme-accent hover:bg-theme-accent-hover text-white font-heading font-bold text-base sm:text-lg py-4 px-6 rounded-xl shadow-lg transition-all active:scale-[0.98] cursor-pointer">
+                        Підтвердити замовлення без передоплати
+                    </button>
+
+                    <p class="text-[11px] text-center text-theme-muted">
+                        Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних для оформлення доставки.
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             8. ЧАСТІ ЗАПИТАННЯ (FAQ АКОРДЕОН)
+             ===================================================================== -->
+        <section class="py-10 px-4">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-center mb-6">Відповіді на часті запитання</h2>
+                
+                <div class="space-y-3" id="faq-list">
+                    <details class="group bg-theme-card border border-theme rounded-2xl p-4 sm:p-5 cursor-pointer" open>
+                        <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base list-none">
+                            <span>Чи потрібна розетка для роботи гірлянди?</span>
+                            <span class="transition-transform group-open:rotate-180 text-theme-muted">▼</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-theme-muted mt-3 leading-relaxed">
+                            Ні, гірлянда повністю автономна і працює від 2 звичайних пальчикових батарейок (AA). Це ідеально під час відключень електроенергії, а також дозволяє повісити її в будь-якому місці без дротів до розетки.
+                        </p>
+                    </details>
+
+                    <details class="group bg-theme-card border border-theme rounded-2xl p-4 sm:p-5 cursor-pointer">
+                        <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base list-none">
+                            <span>Як швидко відбувається доставка?</span>
+                            <span class="transition-transform group-open:rotate-180 text-theme-muted">▼</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-theme-muted mt-3 leading-relaxed">
+                            Усі товари є в наявності на нашому складі в Україні. Замовлення, оформлені до 16:00, відправляються в той же день Новою Поштою (термін доставки 1-2 дні).
+                        </p>
+                    </details>
+
+                    <details class="group bg-theme-card border border-theme rounded-2xl p-4 sm:p-5 cursor-pointer">
+                        <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base list-none">
+                            <span>Чи можна оплатити при отриманні на пошті?</span>
+                            <span class="transition-transform group-open:rotate-180 text-theme-muted">▼</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-theme-muted mt-3 leading-relaxed">
+                            Так, звичайно! Ми працюємо без обов'язкової передоплати. Ви оглядаєте товар на відділенні Нової Пошти або Укрпошти, переконуєтеся в якості та оплачуєте при отриманні.
+                        </p>
+                    </details>
+
+                    <details class="group bg-theme-card border border-theme rounded-2xl p-4 sm:p-5 cursor-pointer">
+                        <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base list-none">
+                            <span>Наскільки вистачає одного комплекту батарейок?</span>
+                            <span class="transition-transform group-open:rotate-180 text-theme-muted">▼</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-theme-muted mt-3 leading-relaxed">
+                            Завдяки енергоефективним LED-діодам, одного комплекту якісних батарейок вистачає приблизно на 60–80 годин безперервного світіння (це близько 2–3 тижнів вечірнього використання).
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         ПІДВАЛ САЙТУ (FOOTER)
+         ===================================================================== -->
+    <footer class="bg-theme-subtle border-t border-theme py-8 px-4 text-center text-xs text-theme-muted">
+        <div class="max-w-5xl mx-auto space-y-2">
+            <p class="font-heading font-bold text-sm text-theme-main">ZATYSHOK.UA — Товари для дому та затишку</p>
+            <p>Графік роботи call-центру: Пн–Нд з 09:00 до 21:00</p>
+            <p>Обмін та повернення товару протягом 14 днів згідно із законодавством України.</p>
+            <p class="pt-2 opacity-75">© 2026 Всі права захищено.</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         ФІКСОВАНА НИЖНЯ ПАНЕЛЬ ДЛЯ МОБІЛЬНИХ (STICKY MOBILE CTA BAR)
+         ===================================================================== -->
+    <div id="mobile-sticky-bar" class="fixed bottom-0 left-0 right-0 bg-theme-card/95 backdrop-blur-md border-t border-theme p-3 z-40 md:hidden shadow-[0_-4px_15px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
+        <div>
+            <span class="text-[10px] text-theme-muted uppercase font-bold block leading-none">Ціна зі знижкою:</span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span class="font-heading font-extrabold text-xl text-theme-accent" id="sticky-price">349 грн</span>
+                <span class="text-xs text-theme-muted line-through">540 грн</span>
+            </div>
+        </div>
+        <a href="#order-section" class="bg-theme-accent text-white font-heading font-bold text-sm py-3 px-5 rounded-xl shadow-md active:scale-95 transition-transform">
+            Замовити зараз
+        </a>
+    </div>
+
+    <!-- =====================================================================
+         МОДАЛЬНЕ ВІКНО ПІДТВЕРДЖЕННЯ ЗАМОВЛЕННЯ (ЗАМІСТЬ ALERT)
+         ===================================================================== -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl transform transition-all">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                ✓
+            </div>
+            <h3 class="font-heading font-extrabold text-2xl text-stone-900 mb-2">Дякуємо за замовлення!</h3>
+            <p class="text-sm text-stone-600 mb-4">
+                Вашу заявку <strong id="modal-order-id" class="text-stone-900">#UA-2026</strong> успішно прийнято. Менеджер зв'яжеться з вами протягом 10 хвилин для підтвердження деталей доставки.
+            </p>
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 text-left text-xs space-y-1.5 mb-6">
+                <div class="flex justify-between"><span class="text-stone-500">Отримувач:</span> <strong id="modal-name" class="text-stone-800"></strong></div>
+                <div class="flex justify-between"><span class="text-stone-500">Телефон:</span> <strong id="modal-phone" class="text-stone-800"></strong></div>
+                <div class="flex justify-between"><span class="text-stone-500">Комплект:</span> <strong id="modal-bundle" class="text-stone-800"></strong></div>
+                <div class="flex justify-between"><span class="text-stone-500">До оплати:</span> <strong id="modal-total" class="text-red-700 font-bold"></strong></div>
+            </div>
+            <button id="close-modal-btn" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-heading font-bold py-3.5 rounded-xl transition-colors cursor-pointer">
+                Повернутися на сайт
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ПАНЕЛЬ ДЛЯ ВЛАСНИКА МАГАЗИНУ: ДЕМО-ПЕРЕМИКАЧ ТЕМИ ПІД ІНШІ ТОВАРИ
+         (У продакшені цей блок можна просто видалити)
+         ===================================================================== -->
+    <div class="fixed top-16 right-3 z-40">
+        <button id="theme-toggle-btn" title="Перевірити адаптацію дизайну під інші товари" class="bg-stone-900/90 hover:bg-stone-900 text-white text-xs font-medium px-3 py-2 rounded-full shadow-lg flex items-center gap-1.5 backdrop-blur-xs border border-white/15 cursor-pointer">
+            <span>🎨</span>
+            <span class="hidden sm:inline">Адаптація шаблону</span>
+        </button>
+
+        <div id="theme-drawer" class="hidden mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-stone-200 p-4 text-stone-800">
+            <div class="flex items-center justify-between mb-2">
+                <span class="font-heading font-bold text-xs uppercase tracking-wider text-stone-500">Тест палітри під товар</span>
+                <button id="close-theme-drawer" class="text-stone-400 hover:text-stone-700 text-sm cursor-pointer">✕</button>
+            </div>
+            <p class="text-[11px] text-stone-500 mb-3 leading-snug">
+                Змінюйте кольорову схему в 1 клік, щоб адаптувати цей лендінг під будь-яку нішу:
+            </p>
+            <div class="space-y-2">
+                <button onclick="setStoreTheme('default')" class="w-full text-left px-3 py-2 rounded-xl border border-stone-200 hover:bg-amber-50 text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#C1121F] inline-block"></span>
+                    🎄 Новорічний / Затишок
+                </button>
+                <button onclick="setStoreTheme('tech')" class="w-full text-left px-3 py-2 rounded-xl border border-stone-200 hover:bg-blue-50 text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#2563EB] inline-block"></span>
+                    🎧 Гаджети / Мінімалізм
+                </button>
+                <button onclick="setStoreTheme('eco')" class="w-full text-left px-3 py-2 rounded-xl border border-stone-200 hover:bg-emerald-50 text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#3A5A40] inline-block"></span>
+                    🌿 Еко / Дім та догляд
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT ЛОГІКА (ТАЙМЕР, КАЛЬКУЛЯТОР КОМПЛЕКТІВ, ФОРМА, ТЕМИ)
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. ТАЙМЕР ЗВОРОТНОГО ВІДЛІКУ (СТВОРЮЄ ЕФЕКТ ТЕРМІНОВОСТІ)
+            const timerEl = document.getElementById('countdown-timer');
+            let totalSeconds = 4 * 3600 + 59 * 60 + 12; // 4 години 59 хвилин
+
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = 5 * 3600;
+                totalSeconds--;
+                const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+                const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                const seconds = String(totalSeconds % 60).padStart(2, '0');
+                if (timerEl) timerEl.textContent = `${hours}:${minutes}:${seconds}`;
+            }, 1000);
+
+
+            // 2. ІНТЕРАКТИВНИЙ ВИБІР КОМПЛЕКТІВ (UPSELL)
+            const bundleRadios = document.querySelectorAll('input[name="bundle"]');
+            const bundleCards = document.querySelectorAll('.bundle-card');
+            const summaryBundleName = document.getElementById('summary-bundle-name');
+            const summaryTotalPrice = document.getElementById('summary-total-price');
+
+            function updateBundleSelection() {
+                bundleCards.forEach(card => {
+                    const radio = card.querySelector('input[type="radio"]');
+                    if (radio.checked) {
+                        card.classList.add('border-theme-accent', 'bg-rose-50/40', 'shadow-xs');
+                        card.classList.remove('border-theme');
+                        
+                        // Оновлення підсумкової ціни у формі
+                        summaryBundleName.textContent = radio.dataset.label;
+                        summaryTotalPrice.textContent = `${radio.dataset.price} грн`;
+                    } else {
+                        card.classList.remove('border-theme-accent', 'bg-rose-50/40', 'shadow-xs');
+                        card.classList.add('border-theme');
+                    }
+                });
+            }
+
+            bundleRadios.forEach(radio => {
+                radio.addEventListener('change', updateBundleSelection);
+            });
+
+
+            // 3. МАСКА ДЛЯ НОМЕРА ТЕЛЕФОНУ (ЗРУЧНІСТЬ НА МОБІЛЬНИХ)
+            const phoneInput = document.getElementById('customer-phone');
+            phoneInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.startsWith('38')) value = value.slice(2);
+                if (value.length > 10) value = value.slice(0, 10);
+
+                let formatted = '+38 ';
+                if (value.length > 0) formatted += '(' + value.substring(0, 3);
+                if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
+                if (value.length >= 6) formatted += '-' + value.substring(6, 8);
+                if (value.length >= 8) formatted += '-' + value.substring(8, 10);
+
+                e.target.value = value.length > 0 ? formatted : '';
+            });
+
+
+            // 4. ОБРОБКА ВІДПРАВКИ ФОРМИ ЗАМОВЛЕННЯ
+            const checkoutForm = document.getElementById('checkout-form');
+            const formError = document.getElementById('form-error');
+            const successModal = document.getElementById('success-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            const submitBtn = document.getElementById('submit-btn');
+            const defaultFormError = formError.textContent;
+
+            function showFormError(message) {
+                formError.textContent = message || defaultFormError;
+                formError.classList.remove('hidden');
+            }
+
+            checkoutForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (submitBtn.disabled) return;
+
+                const nameVal = document.getElementById('customer-name').value.trim();
+                const phoneVal = phoneInput.value.trim();
+                const emailVal = document.getElementById('customer-email').value.trim();
+                const digitsCount = phoneVal.replace(/\D/g, '').length;
+
+                // Проста та зрозуміла перевірка
+                if (nameVal.length < 2 || digitsCount < 10) {
+                    showFormError();
+                    return;
+                }
+                if (emailVal && !/^\S+@\S+\.\S+$/.test(emailVal)) {
+                    showFormError('Перевірте email або залиште поле порожнім.');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+
+                const selectedRadio = document.querySelector('input[name="bundle"]:checked');
+                const submitText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Надсилаємо…';
+
+                try {
+                    const res = await fetch('order.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: nameVal,
+                            phone: phoneVal,
+                            email: emailVal,
+                            bundle: selectedRadio.value,
+                            delivery: document.getElementById('delivery-service').value,
+                            website: document.getElementById('website').value,
+                        }),
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) {
+                        showFormError(data.error || 'Не вдалося надіслати замовлення. Спробуйте ще раз.');
+                        return;
+                    }
+
+                    document.getElementById('modal-order-id').textContent = data.order_id;
+                    document.getElementById('modal-name').textContent = nameVal;
+                    document.getElementById('modal-phone').textContent = phoneVal;
+                    document.getElementById('modal-bundle').textContent = data.bundle;
+                    document.getElementById('modal-total').textContent = data.price + ' грн';
+
+                    successModal.classList.remove('hidden');
+                    successModal.classList.add('flex');
+
+                    checkoutForm.reset();
+                    updateBundleSelection();
+                } catch (err) {
+                    showFormError("Немає зв'язку із сервером. Перевірте інтернет і спробуйте ще раз.");
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = submitText;
+                }
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                successModal.classList.add('hidden');
+                successModal.classList.remove('flex');
+            });
+
+
+            // 5. ПРИХОВУВАННЯ НИЖНЬОЇ ПАНЕЛІ НА МОБІЛЬНОМУ, КОЛИ КОРИСТУВАЧ ВЖЕ БІЛЯ ФОРМИ
+            const mobileStickyBar = document.getElementById('mobile-sticky-bar');
+            const orderSection = document.getElementById('order-section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        mobileStickyBar.classList.add('translate-y-full', 'opacity-0');
+                    } else {
+                        mobileStickyBar.classList.remove('translate-y-full', 'opacity-0');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            if (orderSection && mobileStickyBar) {
+                mobileStickyBar.classList.add('transition-all', 'duration-300');
+                observer.observe(orderSection);
+            }
+
+
+            // 6. ЛОГІКА ПЕРЕМИКАЧА ТЕМИ (ДЛЯ ДЕМОНСТРАЦІЇ УНІВЕРСАЛЬНОСТІ ШАБЛОНУ)
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeDrawer = document.getElementById('theme-drawer');
+            const closeThemeDrawer = document.getElementById('close-theme-drawer');
+
+            themeToggleBtn.addEventListener('click', () => {
+                themeDrawer.classList.toggle('hidden');
+            });
+
+            closeThemeDrawer.addEventListener('click', () => {
+                themeDrawer.classList.add('hidden');
+            });
+        });
+
+        // Глобальна функція зміни палітри шаблону
+        function setStoreTheme(themeName) {
+            if (themeName === 'default') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', themeName);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+/*
+ * Джерело стилів. Після змін тут або в класах у .php-файлах запустіть:  npm run build
+ * Результат — assets/app.css (його й заливати на хостинг).
+ */
+
+@tailwind base;
+
+/* ---------- Кольорові теми. Тема обирається для кожного товару в адмінці. ---------- */
+:root {
+    --bg-main: #FAF7F2;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F2ECE1;
+    --primary-color: #1B4332;
+    --primary-hover: #122E22;
+    --accent-color: #C1121F;
+    --accent-hover: #9E0E18;
+    --accent-soft: #FFF1F2;
+    --glow-color: #F4A261;
+    --text-main: #1F2421;
+    --text-muted: #5C6660;
+    --border-color: #E5DEC9;
+}
+
+[data-theme="tech"] {
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #EFF6FF;
+    --primary-color: #0F172A;
+    --primary-hover: #1E293B;
+    --accent-color: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --glow-color: #38BDF8;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --border-color: #E2E8F0;
+}
+
+[data-theme="eco"] {
+    --bg-main: #F6F7F4;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #EAECE6;
+    --primary-color: #3A5A40;
+    --primary-hover: #2D4732;
+    --accent-color: #BC6C25;
+    --accent-hover: #9C571B;
+    --accent-soft: #FBF3EA;
+    --glow-color: #DDA15E;
+    --text-main: #283618;
+    --text-muted: #606C38;
+    --border-color: #DAD7CD;
+}
+
+.storefront {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+.bg-theme-main { background-color: var(--bg-main); }
+.bg-theme-card { background-color: var(--bg-card); }
+.bg-theme-subtle { background-color: var(--bg-subtle); }
+.bg-theme-primary { background-color: var(--primary-color); }
+.bg-theme-accent { background-color: var(--accent-color); }
+.bg-theme-accent-soft { background-color: var(--accent-soft); }
+.hover\:bg-theme-accent-hover:hover { background-color: var(--accent-hover); }
+
+.text-theme-main { color: var(--text-main); }
+.text-theme-muted { color: var(--text-muted); }
+.text-theme-primary { color: var(--primary-color); }
+.text-theme-accent { color: var(--accent-color); }
+.border-theme { border-color: var(--border-color); }
+.border-theme-accent { border-color: var(--accent-color); }
+.accent-theme { accent-color: var(--accent-color); }
+
+/* Пульсуюче кільце навколо кнопок «Замовити». Перша тінь — постійна тінь самої кнопки (--pulse-base), друга — кільце */
+@keyframes pulseShadow {
+    0% { box-shadow: var(--pulse-base, 0 0 0 0 transparent), 0 0 0 0 color-mix(in srgb, var(--cro-red) 45%, transparent); }
+    70% { box-shadow: var(--pulse-base, 0 0 0 0 transparent), 0 0 0 12px transparent; }
+    100% { box-shadow: var(--pulse-base, 0 0 0 0 transparent), 0 0 0 0 transparent; }
+}
+.btn-cta-pulse { animation: pulseShadow 2.2s infinite; }
+@media (prefers-reduced-motion: reduce) { .btn-cta-pulse { animation: none; } }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---------- Редизайн лендінгу: картка ціни, таймер, липкі CTA, галерея, лайтбокс (cro2-*) ----------
+ * Кольори акцій — змінні: для теми default це кольори макета, для інших тем — кольори теми. */
+:root {
+    --cro-red: #c8102e;
+    --cro-red-soft: #fff1f2;
+    --cro-green: #14532d;
+    --cro-green-2: #166534;
+    --cro-save: #047857;
+}
+[data-theme="tech"], [data-theme="eco"] {
+    --cro-red: var(--accent-color);
+    --cro-red-soft: var(--accent-soft);
+    --cro-green: var(--primary-color);
+    --cro-green-2: var(--primary-hover);
+}
+.text-cro-red { color: var(--cro-red); }
+.text-cro-save { color: var(--cro-save); }
+
+.cro2-timerbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: linear-gradient(90deg, var(--cro-green), var(--cro-green-2)); color: #fff; }
+.cro2-timerbar .lbl { font-size: 12px; font-weight: 700; line-height: 1.2; }
+.cro2-timerbar .lbl small { display: block; font-weight: 500; opacity: .8; font-size: 11px; }
+.cro2-tiles { display: flex; gap: 4px; align-items: center; }
+.cro2-tile { min-width: 34px; text-align: center; background: #fff; color: var(--cro-green); border-radius: 8px; padding: 4px 0 2px; font-weight: 900; font-size: 17px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cro2-tile small { display: block; font-size: 8px; font-weight: 700; color: #6b7280; margin-top: 2px; text-transform: uppercase; }
+.cro2-colon { font-weight: 900; opacity: .7; }
+
+.cro2-pricecard { border-radius: 20px; background: #fff; border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 10px 30px rgba(20, 40, 30, .10); overflow: hidden; }
+.cro2-body { padding: 14px; }
+.cro2-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.cro2-price { font-size: 40px; font-weight: 900; color: var(--cro-red); line-height: 1; letter-spacing: -.02em; }
+.cro2-old { font-size: 17px; color: #9ca3af; text-decoration: line-through; }
+.cro2-off { background: var(--cro-red); color: #fff; font-weight: 800; font-size: 13px; padding: 3px 8px; border-radius: 999px; }
+.cro2-save { font-size: 12.5px; color: var(--cro-save); font-weight: 700; margin-top: 6px; }
+.cro2-picks { display: grid; grid-template-columns: repeat(var(--cro-picks, 3), 1fr); gap: 8px; margin-top: 14px; }
+.cro2-pick { position: relative; border: 2px solid #e5e7eb; border-radius: 14px; padding: 10px 4px 8px; text-align: center; background: #fafaf7; cursor: pointer; transition: .15s; font: inherit; color: inherit; }
+.cro2-pick b { display: block; font-size: 15px; }
+.cro2-pick span { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+.cro2-pick em { display: block; font-style: normal; font-size: 11px; font-weight: 800; color: var(--cro-save); margin-top: 3px; }
+.cro2-pick.on { border-color: var(--cro-red); background: var(--cro-red-soft); box-shadow: 0 4px 14px color-mix(in srgb, var(--cro-red) 15%, transparent); }
+.cro2-pick .tag { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #f59e0b; color: #fff; text-transform: uppercase; margin: 0; }
+.cro2-cta { --pulse-base: 0 8px 20px color-mix(in srgb, var(--cro-red) 30%, transparent); display: block; width: 100%; margin-top: 14px; background: var(--cro-red); color: #fff; border-radius: 14px; padding: 15px 10px; font-weight: 800; font-size: 17px; text-align: center; box-shadow: var(--pulse-base); }
+.cro2-cta small { display: block; font-size: 12px; font-weight: 600; opacity: .9; margin-top: 2px; }
+.cro2-ship { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 12.5px; color: #374151; background: #f0fdf4; border-radius: 10px; padding: 9px 11px; }
+.cro2-ship b, .cro2-ship strong { color: var(--cro-green); }
+.cro2-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; text-align: center; font-size: 11px; color: #4b5563; line-height: 1.25; }
+.cro2-trust div { background: #fafaf7; border-radius: 10px; padding: 8px 4px; }
+.cro2-trust i { display: block; font-style: normal; font-size: 18px; margin-bottom: 2px; }
+@media (max-width: 767px) {
+    .cro2-body { padding: 12px 14px; }
+    .cro2-picks { margin-top: 10px; }
+    .cro2-cta { margin-top: 10px; padding: 13px 10px; }
+}
+
+/* Плаваюча кнопка (мобільний) і панель зверху (десктоп): показ — клас .show з JS */
+#cro2-sticky { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 45; transform: translateY(160%); transition: transform .3s; }
+#cro2-sticky.show { transform: none; }
+#cro2-sticky a { --pulse-base: 0 10px 30px rgba(0, 0, 0, .25); display: flex; align-items: center; justify-content: space-between; width: 100%; border-radius: 16px; background: var(--cro-red); color: #fff; padding: 12px 16px; box-shadow: var(--pulse-base); font-weight: 800; font-size: 16px; }
+#cro2-sticky .t { font-size: 11px; font-weight: 700; background: rgba(255, 255, 255, .18); padding: 4px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+#cro2-dbar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: rgba(255, 255, 255, .97); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 6px 20px rgba(0, 0, 0, .06); transform: translateY(-110%); transition: transform .3s; }
+#cro2-dbar.show { transform: none; }
+#cro2-dbar .in { max-width: 64rem; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 16px; }
+#cro2-dbar img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; }
+#cro2-dbar .nm { font-weight: 800; font-size: 15px; line-height: 1.2; flex: 1; }
+#cro2-dbar .nm small { display: block; font-weight: 600; font-size: 12px; color: var(--cro-save); }
+#cro2-dbar .pr { font-weight: 900; font-size: 24px; color: var(--cro-red); white-space: nowrap; }
+#cro2-dbar .pr s { font-size: 14px; color: #9ca3af; font-weight: 500; margin-left: 6px; }
+#cro2-dbar .tm { font-size: 12px; font-weight: 700; color: var(--cro-green); background: #f0fdf4; border-radius: 8px; padding: 6px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#cro2-dbar .btn { background: var(--cro-red); color: #fff; border-radius: 12px; padding: 12px 22px; font-weight: 800; font-size: 15px; box-shadow: 0 6px 16px color-mix(in srgb, var(--cro-red) 30%, transparent); white-space: nowrap; }
+@media (min-width: 768px) { #cro2-sticky { display: none; } }
+@media (max-width: 767px) { #cro2-dbar { display: none; } }
+
+/* Секція-галерея «Як … виглядає вдома» */
+#cro2-gal { padding: 40px 16px; background: #fff; }
+#cro2-gal .in { max-width: 64rem; margin: 0 auto; }
+#cro2-gal h2 { font-weight: 800; font-size: 24px; text-align: center; line-height: 1.2; }
+#cro2-gal p.sub { text-align: center; font-size: 14px; color: #6b7280; margin-top: 6px; }
+#cro2-gal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+#cro2-gal .grid button { padding: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 1 / 1; background: #f3f0e8; cursor: zoom-in; }
+#cro2-gal .grid button:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+#cro2-gal .grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+#cro2-gal .grid button:active img { transform: scale(.98); }
+@media (min-width: 768px) {
+    #cro2-gal { padding: 64px 24px; }
+    #cro2-gal h2 { font-size: 32px; }
+    #cro2-gal .grid { grid-template-columns: 2fr 1fr; grid-auto-rows: 1fr; gap: 14px; }
+    #cro2-gal .grid button, #cro2-gal .grid button:first-child { aspect-ratio: auto; min-height: 240px; }
+    #cro2-gal .grid button:first-child { grid-row: span 2; grid-column: auto; }
+    #cro2-gal .grid button:hover img { transform: scale(1.04); }
+}
+
+/* Лайтбокс */
+#cro2-lb { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .92); display: none; align-items: center; justify-content: center; }
+#cro2-lb.on { display: flex; }
+#cro2-lb img { max-width: 100%; max-height: 85vh; object-fit: contain; user-select: none; }
+#cro2-lb .x, #cro2-lb .nav { position: absolute; width: 42px; height: 42px; border-radius: 999px; background: rgba(255, 255, 255, .15); color: #fff; cursor: pointer; }
+#cro2-lb .x { top: 12px; right: 12px; font-size: 22px; }
+#cro2-lb .nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+#cro2-lb .p { left: 10px; }
+#cro2-lb .n { right: 10px; }
+#cro2-lb .c { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; opacity: .8; }
+
+/* Форма: спрощений підсумок і блок «Замовляти безпечно» */
+.cro2-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px; border-top: 1px dashed #d6d3cb; }
+.cro2-sum .l { font-size: 14px; font-weight: 700; color: #1f2937; line-height: 1.25; }
+.cro2-sum .l small { display: block; font-size: 11.5px; font-weight: 500; color: #6b7280; margin-top: 2px; }
+.cro2-sum #summary-total-price { font-size: 26px; font-weight: 900; color: var(--cro-red); white-space: nowrap; }
+.cro2-dtrust { background: #f0fdf4; border-radius: 16px; padding: 18px 20px; font-size: 14px; color: var(--cro-green); }
+.cro2-dtrust b { display: block; font-size: 15px; margin-bottom: 8px; }
+.cro2-dtrust li { margin: 6px 0; }
+
+@tailwind components;
+@tailwind utilities;

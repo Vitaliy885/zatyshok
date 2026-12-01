@@ -1,0 +1,91 @@
+<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        @keyframes warmGlow {
+            0%, 100% { filter: drop-shadow(0 0 12px rgba(244, 162, 97, 0.85)); opacity: 1; }
+            50% { filter: drop-shadow(0 0 22px rgba(255, 209, 102, 1)); opacity: 0.92; }
+        }
+        .reindeer-glow { animation: warmGlow 3s infinite ease-in-out; }
+    </style>
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2B1B17"/>
+            <stop offset="0.5" stop-color="#1F1614"/>
+            <stop offset="1" stop-color="#121A16"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="rgb(244,162,97)" stop-opacity="0.28"/>
+            <stop offset="1" stop-color="rgb(244,162,97)" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+    <rect width="440" height="440" fill="url(#bg)"/>
+    <rect width="440" height="440" fill="url(#glow)"/>
+
+    <g transform="translate(20, 20)">
+        <g opacity="0.85">
+            <path d="M20,360 Q90,310 150,370" stroke="#1B4332" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <path d="M380,60 Q310,110 260,50" stroke="#1B4332" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <circle cx="330" cy="75" r="9" fill="#C1121F"/>
+            <circle cx="350" cy="92" r="7" fill="#D90429"/>
+            <circle cx="315" cy="95" r="8" fill="#C1121F"/>
+        </g>
+
+        <path d="M 30 130 C 110 40, 180 180, 230 95 C 280 20, 330 160, 375 230 C 310 310, 210 250, 140 315 C 80 360, 40 280, 75 220"
+              fill="none" stroke="#E2E8F0" stroke-width="3" stroke-opacity="0.75"/>
+        <path d="M 35 135 C 115 45, 185 185, 235 100 C 285 25, 335 165, 380 235"
+              fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+        <g transform="translate(215, 75) rotate(6)">
+            <rect x="14" y="42" width="76" height="84" rx="4" fill="#FFB703" opacity="0.45" class="reindeer-glow"/>
+            <polygon points="52,8 94,45 94,126 10,126 10,45" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+            <line x1="18" y1="50" x2="18" y2="122" stroke="#991B1B" stroke-width="1.5"/>
+            <line x1="86" y1="50" x2="86" y2="122" stroke="#991B1B" stroke-width="1.5"/>
+            <polyline points="2,50 52,5 102,50" fill="none" stroke="#FAF7F2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="116" r="2.2" fill="#CBD5E1"/>
+            <circle cx="84" cy="116" r="2.2" fill="#CBD5E1"/>
+            <g class="reindeer-glow" fill="#FEF08A">
+                <polygon points="52,32 54,37 59,37 55,40 56,45 52,42 48,45 49,40 45,37 50,37"/>
+                <circle cx="32" cy="54" r="2.5"/>
+                <circle cx="72" cy="52" r="2.5"/>
+                <circle cx="30" cy="96" r="2"/>
+                <path d="M40,98 L40,83 L36,83 L36,98 L32,98 L33,77 C33,73 37,71 42,71 L54,71 L57,60 L53,55 L55,53 L59,57 L62,52 L64,53 L62,59 L67,62 L65,65 L60,64 L59,74 C62,75 64,78 64,82 L66,98 L62,98 L60,84 L55,84 L55,98 L51,98 L51,83 L44,83 L44,98 Z"/>
+            </g>
+        </g>
+
+        <g transform="translate(55, 135) rotate(-14)">
+            <polygon points="48,8 88,42 88,118 8,118 8,42" fill="#C1121F" stroke="#7F1D1D" stroke-width="2"/>
+            <polyline points="1,47 48,5 95,47" fill="none" stroke="#FAF7F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17" cy="109" r="2" fill="#CBD5E1"/>
+            <circle cx="79" cy="109" r="2" fill="#CBD5E1"/>
+            <g class="reindeer-glow" fill="#FDE047">
+                <circle cx="48" cy="36" r="3"/>
+                <circle cx="30" cy="52" r="2"/>
+                <circle cx="67" cy="50" r="2"/>
+                <path d="M37,92 L37,78 L33,78 L33,92 L29,92 L30,72 C30,68 34,66 39,66 L50,66 L53,56 L49,51 L51,49 L55,53 L58,48 L60,49 L58,55 L62,58 L60,61 L56,60 L55,69 C58,70 60,73 60,77 L62,92 L58,92 L56,79 L51,79 L51,92 L47,92 L47,78 L41,78 L41,92 Z"/>
+            </g>
+        </g>
+
+        <g transform="translate(245, 220) rotate(-8)">
+            <polygon points="48,8 88,42 88,118 8,118 8,42" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+            <polyline points="1,47 48,5 95,47" fill="none" stroke="#FAF7F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17" cy="109" r="2" fill="#CBD5E1"/>
+            <circle cx="79" cy="109" r="2" fill="#CBD5E1"/>
+            <g class="reindeer-glow" fill="#FEF08A">
+                <circle cx="48" cy="36" r="3"/>
+                <circle cx="30" cy="52" r="2"/>
+                <circle cx="67" cy="50" r="2"/>
+                <path d="M37,92 L37,78 L33,78 L33,92 L29,92 L30,72 C30,68 34,66 39,66 L50,66 L53,56 L49,51 L51,49 L55,53 L58,48 L60,49 L58,55 L62,58 L60,61 L56,60 L55,69 C58,70 60,73 60,77 L62,92 L58,92 L56,79 L51,79 L51,92 L47,92 L47,78 L41,78 L41,92 Z"/>
+            </g>
+        </g>
+
+        <g transform="translate(115, 255) rotate(12)">
+            <polygon points="45,8 82,40 82,110 8,110 8,40" fill="#C1121F" stroke="#7F1D1D" stroke-width="2"/>
+            <polyline points="2,44 45,5 88,44" fill="none" stroke="#FAF7F2" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="101" r="2" fill="#CBD5E1"/>
+            <circle cx="74" cy="101" r="2" fill="#CBD5E1"/>
+            <g class="reindeer-glow" fill="#FDE047">
+                <circle cx="45" cy="34" r="2.8"/>
+                <path d="M35,86 L35,73 L31,73 L31,86 L28,86 L29,67 C29,64 32,62 37,62 L47,62 L50,53 L46,48 L48,46 L51,50 L54,46 L56,47 L54,52 L58,55 L56,57 L52,56 L51,65 C54,66 56,68 56,72 L58,86 L54,86 L52,74 L48,74 L48,86 L44,86 L44,73 L38,73 L38,86 Z"/>
+            </g>
+        </g>
+    </g>
+</svg>

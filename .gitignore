@@ -1,0 +1,18 @@
+# Секрети — на сервері/локально, не в репо (шаблон: config.example.php)
+config.php
+
+# Робочі дані з персональними даними покупців і службові файли
+data/orders.json
+data/settings.json
+data/np_last_track.txt
+data/*.lock
+data/*.tmp
+
+# Залежності та IDE
+node_modules/
+.idea/
+.vscode/
+
+# ОС
+Thumbs.db
+.DS_Store

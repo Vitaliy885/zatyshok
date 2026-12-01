@@ -1,0 +1,16 @@
+DirectoryIndex index.php
+Options -Indexes
+
+# Службові файли недоступні напряму
+<FilesMatch "^(config|lib|admin_boot|seo|mail_templates)\.php$|^(package(-lock)?\.json|tailwind\.config\.js)$">
+    Require all denied
+</FilesMatch>
+
+# Красиві адреси товарів: site.ua/zymova-kazka → index.php?p=zymova-kazka
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(robots\.txt|sitemap\.xml)$ index.php [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9-]+)/?$ index.php?p=$1 [L,QSA]
+</IfModule>

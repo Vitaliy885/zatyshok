@@ -1,0 +1,12 @@
+{
+  "name": "landing",
+  "private": true,
+  "description": "Збірка CSS для лендінгу. На хостинг заливається лише готовий assets/app.css",
+  "scripts": {
+    "build": "tailwindcss -i assets/src.css -o assets/app.css --minify",
+    "watch": "tailwindcss -i assets/src.css -o assets/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
