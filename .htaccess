@@ -14,6 +14,14 @@ Options -Indexes
 # Красиві адреси товарів: site.ua/zymova-kazka → index.php?p=zymova-kazka
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Усе на HTTPS (крім перевірок AutoSSL у /.well-known/ і локального запуску)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     RewriteRule ^(robots\.txt|sitemap\.xml)$ index.php [L]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
