@@ -35,7 +35,11 @@ jobs:
       - name: Перевірка синтаксису PHP
         run: for f in *.php; do php -l "$f" || exit 1; done
 
+      # Хостинг інколи не відповідає раннеру GitHub вчасно («Timeout (control socket)»),
+      # тому довший таймаут і до двох повторних спроб з паузою.
       - name: Залити код сайту (FTPS, лише змінені файли)
+        id: ftp1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -43,6 +47,69 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           protocol: ftps
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .idea/**
+            node_modules/**
+            data/**
+            uploads/**
+            README.md
+            _prototype.html
+            package.json
+            package-lock.json
+            tailwind.config.js
+            assets/src.css
+            config.example.php
+
+      - name: Пауза перед повтором
+        if: steps.ftp1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Залити код сайту — повтор 1
+        id: ftp2
+        if: steps.ftp1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .idea/**
+            node_modules/**
+            data/**
+            uploads/**
+            README.md
+            _prototype.html
+            package.json
+            package-lock.json
+            tailwind.config.js
+            assets/src.css
+            config.example.php
+
+      - name: Пауза перед повтором
+        if: steps.ftp1.outcome == 'failure' && steps.ftp2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Залити код сайту — повтор 2
+        if: steps.ftp1.outcome == 'failure' && steps.ftp2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          timeout: 120000
           exclude: |
             **/.git*
             **/.git*/**
