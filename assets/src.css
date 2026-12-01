@@ -161,16 +161,17 @@
 #cro2-gal h2 { font-weight: 800; font-size: 24px; text-align: center; line-height: 1.2; }
 #cro2-gal p.sub { text-align: center; font-size: 14px; color: #6b7280; margin-top: 6px; }
 #cro2-gal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+/* Однакові квадратні клітинки; фото будь-яких пропорцій вписується повністю (contain), нічого не обрізається */
 #cro2-gal .grid button { padding: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 1 / 1; background: #f3f0e8; cursor: zoom-in; }
-#cro2-gal .grid button:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-#cro2-gal .grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+#cro2-gal .grid button:first-child { grid-column: 1 / -1; }
+#cro2-gal .grid img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .3s; }
 #cro2-gal .grid button:active img { transform: scale(.98); }
 @media (min-width: 768px) {
     #cro2-gal { padding: 64px 24px; }
     #cro2-gal h2 { font-size: 32px; }
-    #cro2-gal .grid { grid-template-columns: 2fr 1fr; grid-auto-rows: 1fr; gap: 14px; }
-    #cro2-gal .grid button, #cro2-gal .grid button:first-child { aspect-ratio: auto; min-height: 240px; }
-    #cro2-gal .grid button:first-child { grid-row: span 2; grid-column: auto; }
+    /* 3 рівні колонки; перше фото — 2×2 клітинки; dense заповнює дірки за будь-якої кількості фото */
+    #cro2-gal .grid { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: 14px; }
+    #cro2-gal .grid button:first-child { grid-column: span 2; grid-row: span 2; }
     #cro2-gal .grid button:hover img { transform: scale(1.04); }
 }
 
