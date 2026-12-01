@@ -6,6 +6,11 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# Службовий файл автодеплою (GitHub Actions → FTP): список файлів сайту
+<Files ".ftp-deploy-sync-state.json">
+    Require all denied
+</Files>
+
 # Красиві адреси товарів: site.ua/zymova-kazka → index.php?p=zymova-kazka
 <IfModule mod_rewrite.c>
     RewriteEngine On

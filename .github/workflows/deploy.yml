@@ -1,0 +1,81 @@
+# Автодеплой на хостинг HostiQ по FTPS при кожному push у main.
+#
+# Секрети репозиторію (GitHub → Settings → Secrets and variables → Actions):
+#   FTP_SERVER      uashared44.twinservers.net  (саме це ім'я — на нього виданий TLS-сертифікат)
+#   FTP_USERNAME    FTP-логін з cPanel
+#   FTP_PASSWORD    FTP-пароль
+#   FTP_SERVER_DIR  папка сайту на сервері зі слешем у кінці, напр. public_html/ або zatyshok.if.ua/
+#
+# НІКОЛИ не заливаються і не видаляються на сервері: config.php (його немає в репо),
+# data/ (замовлення, товари з адмінки, пароль) і uploads/ (фото з адмінки).
+# Перший раз data/products.json і uploads/ заливаються вручну: Actions → Deploy → Run workflow → initial.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      initial:
+        description: "Перший деплой: також залити data/products.json, data/.htaccess і uploads/ (ПЕРЕЗАПИШЕ їх на сервері!)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Перевірка синтаксису PHP
+        run: for f in *.php; do php -l "$f" || exit 1; done
+
+      - name: Залити код сайту (FTPS, лише змінені файли)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .idea/**
+            node_modules/**
+            data/**
+            uploads/**
+            README.md
+            _prototype.html
+            package.json
+            package-lock.json
+            tailwind.config.js
+            assets/src.css
+            config.example.php
+
+      # Окремо від FTP-Deploy-Action, щоб ці файли ніколи не потрапили в його список синхронізації
+      # (інакше наступні деплої могли б їх видалити чи перезаписати).
+      - name: Перший деплой — data/products.json і uploads/
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.initial }}
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          set -e
+          upload() {
+            curl --fail --silent --show-error --ssl-reqd --ftp-create-dirs \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              -T "$1" "ftp://$FTP_SERVER/${FTP_SERVER_DIR}$1"
+            echo "uploaded $1"
+          }
+          upload data/.htaccess
+          upload data/products.json
+          for f in uploads/.htaccess uploads/*; do [ -f "$f" ] && upload "$f"; done
