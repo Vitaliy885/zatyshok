@@ -199,7 +199,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                 <div class="md:col-span-6 relative -mx-4 md:mx-0 md:sticky md:top-[72px]">
                     <?= $timerbar('md:hidden') ?>
 
-                    <div class="group relative overflow-hidden bg-theme-subtle aspect-[16/11] md:aspect-square md:rounded-2xl md:shadow-xl border-0 md:border-2 border-theme flex items-center justify-center">
+                    <div class="group relative overflow-hidden bg-theme-subtle aspect-square md:rounded-2xl md:shadow-xl border-0 md:border-2 border-theme flex items-center justify-center">
                         <?php if (!empty($p['image_badges'])): ?>
                         <div class="absolute top-3 left-3 z-20 flex flex-col items-start gap-1.5">
                             <?php foreach ($p['image_badges'] as $i => $badge): ?>
