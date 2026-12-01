@@ -5,12 +5,12 @@
 
 return [
     // Адреса сайту для SEO (canonical, sitemap). Порожньо — визначається автоматично.
-    // На бойовому сайті краще вказати явно, наприклад 'https://zatyshok.ua'
+    // На бойовому сайті краще вказати явно, наприклад 'https://zatyshok.if.ua'
     'site_url'       => '',
     // Скільки днів на повернення (потрапляє в мікророзмітку Google)
     'return_days'    => 14,
 
-    'shop_name'      => 'ZATYSHOK.UA',
+    'shop_name'      => 'ZATYSHOK.IF.UA',
     'shop_tagline'   => 'Скандинавський декор для дому',
     'shop_logo'      => '✨',
     'footer_lines'   => [
