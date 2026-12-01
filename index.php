@@ -1137,11 +1137,13 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                 if (value.startsWith('38')) value = value.slice(2);
                 if (value.length > 10) value = value.slice(0, 10);
 
+                // Роздільник додається лише перед наступною цифрою: інакше Backspace стирає «-» або «) »,
+                // а маска одразу дописує його знову, і видалити цифру неможливо.
                 let formatted = '+38 ';
                 if (value.length > 0) formatted += '(' + value.substring(0, 3);
-                if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
-                if (value.length >= 6) formatted += '-' + value.substring(6, 8);
-                if (value.length >= 8) formatted += '-' + value.substring(8, 10);
+                if (value.length > 3) formatted += ') ' + value.substring(3, 6);
+                if (value.length > 6) formatted += '-' + value.substring(6, 8);
+                if (value.length > 8) formatted += '-' + value.substring(8, 10);
 
                 e.target.value = value.length > 0 ? formatted : '';
             });
