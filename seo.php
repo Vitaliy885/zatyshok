@@ -106,6 +106,7 @@ function render_sitemap(): never
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
     $lastmod = is_file(PRODUCTS_FILE) ? date('Y-m-d', filemtime(PRODUCTS_FILE)) : date('Y-m-d');
+    echo "  <url>\n    <loc>" . h(absolute_url(base_url())) . "</loc>\n    <lastmod>{$lastmod}</lastmod>\n  </url>\n"; // головна — каталог
     foreach (read_products() as $p) {
         if (empty($p['active'])) {
             continue;

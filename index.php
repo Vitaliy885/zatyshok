@@ -24,9 +24,16 @@ if ($slug === 'sitemap.xml') {
 }
 
 $active = array_values(array_filter(read_products(), fn($p) => !empty($p['active'])));
+
+// Головна — каталог усіх товарів
+if ($slug === '') {
+    require __DIR__ . '/catalog.php';
+    exit;
+}
+
 $p = null;
 foreach ($active as $candidate) {
-    if ($slug === '' || $candidate['slug'] === $slug) {
+    if ($candidate['slug'] === $slug) {
         $p = $candidate;
         break;
     }
@@ -39,7 +46,7 @@ if (!$p) {
     <body class="bg-stone-100 min-h-screen flex items-center justify-center p-4 text-center">
     <div><h1 class="text-2xl font-bold mb-2">Товар не знайдено</h1>
     <p class="text-stone-500 mb-4"><?= $active ? 'Можливо, він закінчився або посилання застаріло.' : 'Поки що немає жодного активного товару.' ?></p>
-    <?php if ($active): ?><a href="<?= h(product_url($active[0])) ?>" class="underline">Перейти до магазину</a><?php endif; ?>
+    <a href="<?= h(base_url()) ?>" class="underline">Перейти до каталогу</a>
     </div></body></html><?php
     exit;
 }
@@ -155,7 +162,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
     <!-- ШАПКА САЙТУ -->
     <header class="border-b border-theme bg-theme-card/80 backdrop-blur-md">
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-2">
+            <a href="<?= h(base_url()) ?>" class="flex items-center gap-2" title="Усі товари">
                 <div class="w-8 h-8 rounded-lg bg-theme-primary text-white flex items-center justify-center font-heading font-bold text-lg shadow-sm">
                     <?= h($cfg['shop_logo']) ?>
                 </div>
@@ -163,7 +170,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                     <span class="font-heading font-bold text-base sm:text-lg tracking-tight block leading-none"><?= h($cfg['shop_name']) ?></span>
                     <span class="text-[11px] text-theme-muted block mt-0.5"><?= h($cfg['shop_tagline']) ?></span>
                 </div>
-            </div>
+            </a>
 
             <div class="flex items-center gap-3">
                 <?php if (!empty($p['stock_text'])): ?>
