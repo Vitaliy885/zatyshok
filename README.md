@@ -233,7 +233,8 @@ php -S 127.0.0.1:8001 -t /tmp/landing-test &   # потім зупинити: ki
 
 ### Теми й іконки
 - `THEME_PALETTE` + `theme_palette($theme)` (`lib.php`) — кольори тем там, де CSS-змінні не працюють: favicon, `theme-color`, HTML-листи.
-- `favicon_tags($theme)` — теги іконок для сторінки товару (SVG своєї теми) і адмінки.
+- `favicon_tags($theme)` — теги іконок для сторінки товару і адмінки: `favicon.ico` (16/32/48), `assets/favicon-<тема>-192.png` і SVG своєї теми. PNG 192×192 — для іконки в результатах Google (сторона має бути кратна 48 px); зроблені з SVG скріншотом headless Chrome — при зміні SVG перегенерувати.
+- На головній — JSON-LD `WebSite` + `Organization` (назва магазину й логотип для результатів Google).
 - Класи кольорів теми (`bg-theme-accent`, `text-theme-accent`, `border-theme` …) написані вручну в `assets/src.css` на CSS-змінних, тому Tailwind **не створює** для них `hover:` / `group-hover:` / `/80`-варіанти. Потрібні варіанти дописано там же (`hover:bg-theme-accent`, `group-hover:bg-theme-accent`, `hover:`/`group-hover:bg-theme-primary-hover`); новий — додати так само, інакше клас просто не спрацює (так був баг «текст кнопки білий на білому при наведенні»).
 
 ### Адмінка: вхід і безпека (`admin_boot.php`)

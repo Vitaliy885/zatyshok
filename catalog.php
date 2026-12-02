@@ -47,6 +47,19 @@ $promises = [
     <meta name="twitter:card" content="summary_large_image">
     <?php endif; ?>
 
+    <!-- Назва сайту й логотип для результатів Google (лише на головній — так радить Google) -->
+    <script type="application/ld+json">
+<?= json_encode([
+    '@context' => 'https://schema.org',
+    '@graph'   => [
+        ['@type' => 'WebSite', '@id' => $canonical . '#website', 'name' => $cfg['shop_name'], 'url' => $canonical],
+        ['@type' => 'Organization', '@id' => $canonical . '#org', 'name' => $cfg['shop_name'], 'url' => $canonical,
+         'logo' => absolute_url(base_url() . 'assets/favicon-default-192.png')],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+
+    </script>
+
     <?= font_tags() ?>
 
     <?= stylesheet_tag() ?>

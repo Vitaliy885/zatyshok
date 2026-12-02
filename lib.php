@@ -205,7 +205,9 @@ function favicon_tags(string $theme = 'default'): string
 {
     $theme = isset(THEME_PALETTE[$theme]) ? $theme : 'default';
     $b = h(base_url());
-    return "<link rel=\"icon\" href=\"{$b}favicon.ico\" sizes=\"32x32\">\n"
+    // PNG 192×192 — для іконки в результатах Google (вимога: квадрат зі стороною, кратною 48 px)
+    return "<link rel=\"icon\" href=\"{$b}favicon.ico\" sizes=\"16x16 32x32 48x48\">\n"
+        . "    <link rel=\"icon\" href=\"{$b}assets/favicon-{$theme}-192.png\" type=\"image/png\" sizes=\"192x192\">\n"
         . "    <link rel=\"icon\" href=\"{$b}assets/favicon-{$theme}.svg\" type=\"image/svg+xml\">\n"
         . "    <link rel=\"apple-touch-icon\" href=\"{$b}apple-touch-icon.png\">\n"
         . '    <meta name="theme-color" content="' . THEME_PALETTE[$theme]['primary'] . '">';
