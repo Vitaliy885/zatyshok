@@ -57,7 +57,7 @@ function find_product(string $slug): ?array
 /**
  * Додаткові товари, які пропонуються у формі замовлення товару $p (галочки в Адмінка → Товари → «Додаткові товари»).
  * Додатковий товар — звичайний товар (може бути прихованим, тобто без власної сторінки); береться його перший комплект.
- * Повертає [id => ['id', 'name', 'bundle', 'note', 'price', 'old_price', 'cost', 'image']].
+ * Повертає [id => ['id', 'name', 'bundle', 'note', 'price', 'old_price', 'cost', 'image', 'images', 'subtitle', 'chips', 'benefits', 'specs']].
  */
 function product_addons(array $p): array
 {
@@ -79,6 +79,12 @@ function product_addons(array $p): array
             'old_price' => (int) ($b['old_price'] ?? 0),
             'cost'      => isset($b['cost']) && $b['cost'] !== '' ? (int) $b['cost'] : null,
             'image'     => $a['images'][0] ?? null,
+            // Для вікна «Детальніше» у формі замовлення
+            'images'    => array_values($a['images'] ?? []),
+            'subtitle'  => (string) ($a['subtitle'] ?? ''),
+            'chips'     => array_values(array_filter((array) ($a['chips'] ?? []), fn($c) => trim((string) $c) !== '')),
+            'benefits'  => array_values($a['benefits'] ?? []),
+            'specs'     => array_values($a['specs'] ?? []),
         ];
     }
     return $offers;

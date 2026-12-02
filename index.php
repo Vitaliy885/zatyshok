@@ -529,13 +529,13 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                             <?php foreach ($allAddons as $a): ?>
                             <label data-for="<?= h(implode(' ', $a['for'])) ?>" class="addon-card <?= in_array($p['slug'], $a['for'], true) ? 'flex' : 'hidden' ?> items-center gap-3 p-3 rounded-xl border-2 border-dashed border-theme cursor-pointer transition-all hover:border-stone-400">
                                 <input type="checkbox" name="addons[]" value="<?= h($a['id']) ?>" data-price="<?= $a['price'] ?>" data-label="<?= h($a['name']) ?>" class="w-5 h-5 shrink-0 accent-theme">
-                                <div class="w-14 h-14 rounded-lg overflow-hidden bg-theme-subtle shrink-0 flex items-center justify-center text-2xl">
+                                <button type="button" data-addon-view="<?= h($a['id']) ?>" aria-label="Детальніше: <?= h($a['name']) ?>" class="w-14 h-14 rounded-lg overflow-hidden bg-theme-subtle shrink-0 flex items-center justify-center text-2xl cursor-zoom-in">
                                     <?php if ($a['image']): ?><img src="<?= h(image_url($a['image'])) ?>" alt="" loading="lazy" class="w-full h-full object-cover"><?php else: ?>📦<?php endif; ?>
-                                </div>
+                                </button>
                                 <div class="flex-1 min-w-0">
                                     <span class="font-heading font-bold text-sm block"><?= h($a['name']) ?></span>
                                     <?php if ($a['note'] !== ''): ?><span class="text-xs text-emerald-700 font-semibold block"><?= h($a['note']) ?></span><?php endif; ?>
-                                    <span class="text-xs text-theme-muted">Додати до замовлення</span>
+                                    <button type="button" data-addon-view="<?= h($a['id']) ?>" class="text-xs font-semibold text-theme-accent underline underline-offset-2 cursor-pointer">Детальніше</button>
                                 </div>
                                 <div class="text-right shrink-0">
                                     <span class="font-heading font-extrabold text-base block">+<?= $a['price'] ?> грн</span>
@@ -750,6 +750,73 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
         <button type="button" class="nav n" aria-label="Далі">›</button>
         <div class="c"></div>
     </div>
+    <?php endif; ?>
+
+    <?php if ($allAddons): ?>
+    <!-- «Детальніше» про додатковий товар із блоку «Разом часто беруть». Вміст — з <template> нижче. -->
+    <div id="addon-modal" role="dialog" aria-modal="true" aria-labelledby="addon-modal-title" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white w-full sm:max-w-lg max-h-[92vh] sm:max-h-[88vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="flex items-start gap-3 p-4 border-b border-stone-100">
+                <h3 id="addon-modal-title" class="flex-1 font-heading font-extrabold text-lg leading-snug"></h3>
+                <button type="button" data-addon-close aria-label="Закрити" class="w-9 h-9 -mr-1 -mt-1 rounded-full hover:bg-stone-100 text-2xl leading-none text-stone-500 cursor-pointer">×</button>
+            </div>
+            <div id="addon-modal-body" class="overflow-y-auto p-4 space-y-4"></div>
+            <div class="p-4 border-t border-stone-100 flex items-center gap-3">
+                <div class="shrink-0">
+                    <span id="addon-modal-price" class="font-heading font-extrabold text-xl block"></span>
+                    <span id="addon-modal-old" class="text-xs text-theme-muted line-through"></span>
+                </div>
+                <button type="button" id="addon-modal-toggle" class="flex-1 font-heading font-bold py-3 px-4 rounded-xl transition-colors cursor-pointer"></button>
+            </div>
+        </div>
+    </div>
+    <?php foreach ($allAddons as $a): ?>
+    <template id="addon-tpl-<?= h($a['id']) ?>" data-name="<?= h($a['name']) ?>" data-price="<?= $a['price'] ?>" data-old="<?= $a['old_price'] > $a['price'] ? $a['old_price'] : '' ?>">
+        <?php if ($a['images']): ?>
+        <div>
+            <div class="aspect-square rounded-xl overflow-hidden bg-theme-subtle">
+                <img data-addon-main src="<?= h(image_url($a['images'][0])) ?>" alt="<?= h($a['name']) ?>" class="w-full h-full object-contain">
+            </div>
+            <?php if (count($a['images']) > 1): ?>
+            <div class="flex gap-2 mt-2 overflow-x-auto">
+                <?php foreach ($a['images'] as $i => $img): ?>
+                <button type="button" data-addon-thumb="<?= h(image_url($img)) ?>" aria-label="Фото <?= $i + 1 ?>" class="w-14 h-14 shrink-0 rounded-lg overflow-hidden border-2 <?= $i ? 'border-transparent' : 'border-theme-accent' ?> cursor-pointer">
+                    <img src="<?= h(image_url($img)) ?>" alt="" loading="lazy" class="w-full h-full object-cover">
+                </button>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+        <div>
+            <span class="text-sm font-semibold"><?= h($a['bundle']) ?></span>
+            <?php if ($a['note'] !== ''): ?><span class="text-sm text-emerald-700 font-semibold"> · <?= h($a['note']) ?></span><?php endif; ?>
+        </div>
+        <?php if ($a['subtitle'] !== ''): ?><p class="text-sm text-theme-muted leading-relaxed"><?= fmt($a['subtitle']) ?></p><?php endif; ?>
+        <?php if ($a['chips']): ?>
+        <div class="flex flex-wrap gap-1.5">
+            <?php foreach ($a['chips'] as $c): ?><span class="text-xs font-semibold bg-theme-subtle rounded-full px-2.5 py-1"><?= h($c) ?></span><?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        <?php if ($a['benefits']): ?>
+        <ul class="space-y-2.5">
+            <?php foreach ($a['benefits'] as $b): ?>
+            <li class="flex gap-2.5 text-sm">
+                <?php if (!empty($b['icon'])): ?><span class="text-lg leading-none shrink-0"><?= h($b['icon']) ?></span><?php endif; ?>
+                <span><?php if (!empty($b['title'])): ?><b class="block"><?= h($b['title']) ?></b><?php endif; ?><span class="text-theme-muted"><?= fmt($b['text'] ?? '') ?></span></span>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+        <?php if ($a['specs']): ?>
+        <dl class="text-sm divide-y divide-stone-100 border-y border-stone-100">
+            <?php foreach ($a['specs'] as $s): ?>
+            <div class="flex justify-between gap-4 py-2"><dt class="text-theme-muted"><?= h($s['name'] ?? '') ?></dt><dd class="font-semibold text-right"><?= h($s['value'] ?? '') ?></dd></div>
+            <?php endforeach; ?>
+        </dl>
+        <?php endif; ?>
+    </template>
+    <?php endforeach; ?>
     <?php endif; ?>
 
     <!-- Вікно підтвердження замовлення -->
@@ -1128,6 +1195,59 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                     updateBundleSelection();
                 });
             });
+
+            // 3а. «Детальніше» про додатковий товар: вікно з фото, описом і кнопкою, що ставить/знімає галочку
+            const addonModal = document.getElementById('addon-modal');
+            if (addonModal) {
+                const body = document.getElementById('addon-modal-body');
+                const toggle = document.getElementById('addon-modal-toggle');
+                let box = null, opener = null;
+                const paintToggle = () => {
+                    toggle.textContent = box.checked ? '✓ Додано — прибрати' : 'Додати до замовлення';
+                    toggle.className = 'flex-1 font-heading font-bold py-3 px-4 rounded-xl transition-colors cursor-pointer '
+                        + (box.checked ? 'bg-stone-100 hover:bg-stone-200 text-stone-800' : 'bg-stone-900 hover:bg-stone-800 text-white');
+                };
+                const closeAddon = () => {
+                    addonModal.classList.replace('flex', 'hidden');
+                    document.documentElement.style.overflow = '';
+                    opener?.focus();
+                };
+                document.querySelectorAll('[data-addon-view]').forEach(btn => btn.addEventListener('click', (e) => {
+                    e.preventDefault(); // кнопка всередині <label> — не перемикати галочку
+                    e.stopPropagation();
+                    const tpl = document.getElementById('addon-tpl-' + btn.dataset.addonView);
+                    if (!tpl) return;
+                    opener = btn;
+                    box = btn.closest('.addon-card').querySelector('input');
+                    document.getElementById('addon-modal-title').textContent = tpl.dataset.name;
+                    document.getElementById('addon-modal-price').textContent = '+' + tpl.dataset.price + ' грн';
+                    document.getElementById('addon-modal-old').textContent = tpl.dataset.old ? tpl.dataset.old + ' грн' : '';
+                    body.replaceChildren(tpl.content.cloneNode(true));
+                    body.scrollTop = 0;
+                    paintToggle();
+                    addonModal.classList.replace('hidden', 'flex');
+                    document.documentElement.style.overflow = 'hidden';
+                    addonModal.querySelector('[data-addon-close]').focus();
+                }));
+                body.addEventListener('click', (e) => {
+                    const th = e.target.closest('[data-addon-thumb]');
+                    if (!th) return;
+                    body.querySelector('[data-addon-main]').src = th.dataset.addonThumb;
+                    body.querySelectorAll('[data-addon-thumb]').forEach(t => {
+                        t.classList.toggle('border-theme-accent', t === th);
+                        t.classList.toggle('border-transparent', t !== th);
+                    });
+                });
+                toggle.addEventListener('click', () => {
+                    box.checked = !box.checked;
+                    box.dispatchEvent(new Event('change'));
+                    paintToggle();
+                    if (box.checked) closeAddon(); // додали — повертаємо до форми
+                });
+                addonModal.querySelector('[data-addon-close]').addEventListener('click', closeAddon);
+                addonModal.addEventListener('click', (e) => { if (e.target === addonModal) closeAddon(); });
+                document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && addonModal.classList.contains('flex')) closeAddon(); });
+            }
             renderOrder(); // відновити спільне замовлення з минулих сторінок
 
             // 4. Маска телефону
