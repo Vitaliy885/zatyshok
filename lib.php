@@ -216,6 +216,145 @@ function image_url(string $file): string
     return base_url() . 'uploads/' . rawurlencode($file);
 }
 
+// ---------- Зменшені копії фото (WebP) для швидкості на мобільному ----------
+// uploads/thumbs/<ім'я без розширення>-<ширина>.webp. Створюються при завантаженні в адмінці, а для старих фото — при
+// першому показі сторінки. Ім'я фото унікальне й не змінюється, тож копію не треба оновлювати — лише видаляти разом з фото.
+// Немає GD/WebP на хостингу, SVG, битий файл — копії немає, сторінка віддає оригінал.
+const THUMBS_DIR   = UPLOADS_DIR . '/thumbs';
+const THUMB_WIDTHS = [400, 800, 1200];
+
+function thumb_name(string $file, int $w): string
+{
+    return pathinfo(basename($file), PATHINFO_FILENAME) . "-{$w}.webp";
+}
+
+/**
+ * Створює (якщо ще немає) WebP-копії фото для всіх THUMB_WIDTHS, вужчих за оригінал.
+ * Повертає [ширина => ім'я файлу в uploads/thumbs] — лише ті, що реально є.
+ */
+function make_thumbs(string $file): array
+{
+    static $cache = [];
+    $file = basename($file);
+    if (isset($cache[$file])) {
+        return $cache[$file];
+    }
+    $src = UPLOADS_DIR . "/{$file}";
+    $info = is_file($src) ? @getimagesize($src) : false;
+    if (!$info || !function_exists('imagewebp') || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_GIF], true)) {
+        return $cache[$file] = [];
+    }
+    [$ow, $oh] = $info;
+    // Ширини, менші за оригінал; якщо оригінал вужчий за найменшу — одна копія в його розмірі (лише стиснення у WebP)
+    $widths = array_values(array_filter(THUMB_WIDTHS, fn($w) => $w < $ow)) ?: [$ow];
+
+    $out = [];
+    $img = null;
+    foreach ($widths as $w) {
+        $name = thumb_name($file, $w);
+        if (is_file(THUMBS_DIR . "/{$name}")) {
+            $out[$w] = $name;
+            continue;
+        }
+        $img ??= load_image($src, $info[2]);
+        if (!$img) {
+            break;
+        }
+        if (!is_dir(THUMBS_DIR)) {
+            @mkdir(THUMBS_DIR, 0775, true);
+        }
+        $sw = imagesx($img);
+        $sh = imagesy($img);
+        $h = max(1, (int) round($sh * $w / $sw));
+        $dst = imagecreatetruecolor($w, $h);
+        imagealphablending($dst, false);
+        imagesavealpha($dst, true);
+        imagecopyresampled($dst, $img, 0, 0, 0, 0, $w, $h, $sw, $sh);
+        // Спершу в тимчасовий файл: паралельний запит не побачить недописану копію
+        $tmp = THUMBS_DIR . "/{$name}." . bin2hex(random_bytes(3)) . '.tmp';
+        if (@imagewebp($dst, $tmp, 80) && @rename($tmp, THUMBS_DIR . "/{$name}")) {
+            $out[$w] = $name;
+        } else {
+            @unlink($tmp);
+        }
+        imagedestroy($dst);
+    }
+    if ($img) {
+        imagedestroy($img);
+    }
+    return $cache[$file] = $out;
+}
+
+/** Відкриває фото через GD з урахуванням EXIF-повороту (фото з телефона). null — не вдалося. */
+function load_image(string $path, int $type): ?GdImage
+{
+    @ini_set('memory_limit', '256M'); // велике фото з телефона (4000×3000) займає в пам'яті ~50 МБ
+    $img = match ($type) {
+        IMAGETYPE_JPEG => @imagecreatefromjpeg($path),
+        IMAGETYPE_PNG  => @imagecreatefrompng($path),
+        IMAGETYPE_WEBP => @imagecreatefromwebp($path),
+        IMAGETYPE_GIF  => @imagecreatefromgif($path),
+        default        => false,
+    };
+    if (!$img) {
+        return null;
+    }
+    if ($type === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
+        $angle = match ((int) (@exif_read_data($path)['Orientation'] ?? 1)) { 3 => 180, 6 => -90, 8 => 90, default => 0 };
+        if ($angle && ($rotated = imagerotate($img, $angle, 0))) {
+            imagedestroy($img);
+            $img = $rotated;
+        }
+    }
+    return $img;
+}
+
+/** Видаляє WebP-копії фото (разом із самим фото в адмінці). */
+function delete_thumbs(string $file): void
+{
+    foreach (glob(THUMBS_DIR . '/' . glob_escape(pathinfo(basename($file), PATHINFO_FILENAME)) . '-*.webp') ?: [] as $t) {
+        @unlink($t);
+    }
+}
+
+function glob_escape(string $s): string
+{
+    return preg_replace('/[*?\[\]]/', '[$0]', $s);
+}
+
+/** Адреса найменшої копії, не вужчої за $min px (або найбільшої, що є); немає копій — оригінал. */
+function thumb_url(string $file, int $min = 400): string
+{
+    $thumbs = make_thumbs($file);
+    if (!$thumbs) {
+        return image_url($file);
+    }
+    foreach ($thumbs as $w => $name) {
+        if ($w >= $min) {
+            return base_url() . 'uploads/thumbs/' . rawurlencode($name);
+        }
+    }
+    return base_url() . 'uploads/thumbs/' . rawurlencode(end($thumbs));
+}
+
+/**
+ * Атрибути src/srcset/sizes для <img>. src — оригінал (запасний варіант і для лайтбокса, що бере src),
+ * srcset — WebP-копії, браузер сам обере потрібну під ширину з sizes і щільність екрана.
+ */
+function img_src(string $file, string $sizes): string
+{
+    $attr = 'src="' . h(image_url($file)) . '"';
+    $thumbs = make_thumbs($file);
+    if (!$thumbs) {
+        return $attr;
+    }
+    $set = [];
+    foreach ($thumbs as $w => $name) {
+        $set[] = base_url() . 'uploads/thumbs/' . rawurlencode($name) . " {$w}w";
+    }
+    return $attr . ' srcset="' . h(implode(', ', $set)) . '" sizes="' . h($sizes) . '"';
+}
+
 /** Знижка у відсотках між старою і новою ціною (0, якщо старої немає). */
 function discount_percent(int $price, int $old): int
 {

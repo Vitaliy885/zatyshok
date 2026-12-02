@@ -94,7 +94,7 @@ foreach (read_products() as $cp) {
     $catalog[$cp['slug']] = [
         'name'    => $cp['name'],
         'url'     => product_url($cp),
-        'image'   => !empty($cp['images']) ? image_url($cp['images'][0]) : null,
+        'image'   => !empty($cp['images']) ? thumb_url($cp['images'][0]) : null,
         'default' => isset($cp['bundles'][$cp['bundle_default'] ?? -1]) ? (int) $cp['bundle_default'] : 0,
         'bundles' => array_map(fn($b) => ['title' => $b['title'], 'price' => (int) $b['price'], 'free' => !empty($b['free_shipping'])], $cp['bundles']),
     ];
@@ -222,7 +222,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                             <!-- Слайдер: гортається свайпом (scroll-snap), стрілками або мініатюрами; клік — фото на весь екран -->
                             <div id="gallery" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth cursor-zoom-in">
                                 <?php foreach ($images as $i => $img): ?>
-                                    <img src="<?= h(image_url($img)) ?>" alt="<?= h($p['name']) ?><?= $i ? ' — фото ' . ($i + 1) : '' ?>"
+                                    <img <?= img_src($img, '(min-width: 768px) 470px, 100vw') ?> alt="<?= h($p['name']) ?><?= $i ? ' — фото ' . ($i + 1) : '' ?>"
                                          class="w-full h-full object-cover shrink-0 snap-center snap-always" draggable="false" <?= $i ? 'loading="lazy"' : '' ?>>
                                 <?php endforeach; ?>
                             </div>
@@ -256,7 +256,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                         <?php foreach ($images as $i => $img): ?>
                             <button type="button" data-index="<?= $i ?>" aria-label="Фото <?= $i + 1 ?>"
                                     class="thumb shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 <?= $i === 0 ? 'border-theme-accent' : 'border-theme' ?> cursor-pointer">
-                                <img src="<?= h(image_url($img)) ?>" alt="" class="w-full h-full object-cover" loading="lazy">
+                                <img src="<?= h(thumb_url($img)) ?>" alt="" class="w-full h-full object-cover" loading="lazy">
                             </button>
                         <?php endforeach; ?>
                     </div>
@@ -394,7 +394,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                 <div class="grid">
                     <?php foreach ($images as $i => $img): ?>
                     <button type="button" data-lightbox="<?= $i ?>" aria-label="Відкрити фото <?= $i + 1 ?>">
-                        <img src="<?= h(image_url($img)) ?>" alt="<?= h($p['name']) ?> — фото <?= $i + 1 ?>" loading="lazy">
+                        <img <?= img_src($img, $i ? '(min-width: 768px) 33vw, 50vw' : '(min-width: 1056px) 1024px, 100vw') ?> alt="<?= h($p['name']) ?> — фото <?= $i + 1 ?>" loading="lazy">
                     </button>
                     <?php endforeach; ?>
                 </div>
@@ -413,7 +413,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <?php
-                    $avatarColors = ['bg-theme-primary', 'bg-theme-accent', 'bg-amber-600'];
+                    $avatarColors = ['bg-theme-primary', 'bg-theme-accent', 'bg-amber-700'];
                     foreach ($p['reviews'] as $i => $r):
                         $initials = implode('', array_map(fn($w) => mb_strtoupper(mb_substr($w, 0, 1)), array_slice(preg_split('/\s+/u', trim($r['name'])), 0, 2)));
                     ?>
@@ -536,7 +536,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                             <label data-for="<?= h(implode(' ', $a['for'])) ?>" class="addon-card <?= in_array($p['slug'], $a['for'], true) ? 'flex' : 'hidden' ?> items-center gap-3 p-3 rounded-xl border-2 border-dashed border-theme cursor-pointer transition-all hover:border-stone-400">
                                 <input type="checkbox" name="addons[]" value="<?= h($a['id']) ?>" data-price="<?= $a['price'] ?>" data-label="<?= h($a['name']) ?>" class="w-5 h-5 shrink-0 accent-theme">
                                 <button type="button" data-addon-view="<?= h($a['id']) ?>" aria-label="Детальніше: <?= h($a['name']) ?>" class="w-14 h-14 rounded-lg overflow-hidden bg-theme-subtle shrink-0 flex items-center justify-center text-2xl cursor-zoom-in">
-                                    <?php if ($a['image']): ?><img src="<?= h(image_url($a['image'])) ?>" alt="" loading="lazy" class="w-full h-full object-cover"><?php else: ?>📦<?php endif; ?>
+                                    <?php if ($a['image']): ?><img src="<?= h(thumb_url($a['image'])) ?>" alt="" loading="lazy" class="w-full h-full object-cover"><?php else: ?>📦<?php endif; ?>
                                 </button>
                                 <div class="flex-1 min-w-0">
                                     <span class="font-heading font-bold text-sm block"><?= h($a['name']) ?></span>
@@ -671,7 +671,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                     <div class="group bg-theme-card border border-theme rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-stone-400 transition-all flex flex-col">
                         <a href="<?= h(product_url($r)) ?>" class="relative aspect-square bg-theme-subtle overflow-hidden block">
                             <?php if (!empty($r['images'])): ?>
-                                <img src="<?= h(image_url($r['images'][0])) ?>" alt="<?= h($r['name']) ?>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <img <?= img_src($r['images'][0], '(min-width: 1024px) 240px, (min-width: 768px) 31vw, 47vw') ?> alt="<?= h($r['name']) ?>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             <?php else: ?>
                                 <div class="w-full h-full flex items-center justify-center text-4xl">📦</div>
                             <?php endif; ?>
@@ -739,7 +739,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
     </div>
     <div id="cro2-dbar" aria-hidden="true">
         <div class="in">
-            <?php if ($images): ?><img src="<?= h(image_url($images[0])) ?>" alt=""><?php endif; ?>
+            <?php if ($images): ?><img src="<?= h(thumb_url($images[0])) ?>" alt=""><?php endif; ?>
             <div class="nm"><?= h($p['name']) ?><small>✓ Оплата на пошті · відправка сьогодні</small></div>
             <?php if ($heroDiscount): ?><div class="tm">⏳ <span class="<?= $sel['off'] ? '' : 'hidden' ?>" data-cro="off">−<?= $sel['off'] ?>%</span> ще <span data-cd="all">00:00:00</span></div><?php endif; ?>
             <div class="pr"><span data-cro="price"><?= $money($sel['price']) ?></span><s data-cro="old"><?= $sel['old_price'] ? $money($sel['old_price']) : '' ?></s></div>
@@ -781,13 +781,13 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
         <?php if ($a['images']): ?>
         <div>
             <div class="aspect-square rounded-xl overflow-hidden bg-theme-subtle">
-                <img data-addon-main src="<?= h(image_url($a['images'][0])) ?>" alt="<?= h($a['name']) ?>" class="w-full h-full object-contain">
+                <img data-addon-main src="<?= h(thumb_url($a['images'][0], 800)) ?>" alt="<?= h($a['name']) ?>" class="w-full h-full object-contain">
             </div>
             <?php if (count($a['images']) > 1): ?>
             <div class="flex gap-2 mt-2 overflow-x-auto">
                 <?php foreach ($a['images'] as $i => $img): ?>
-                <button type="button" data-addon-thumb="<?= h(image_url($img)) ?>" aria-label="Фото <?= $i + 1 ?>" class="w-14 h-14 shrink-0 rounded-lg overflow-hidden border-2 <?= $i ? 'border-transparent' : 'border-theme-accent' ?> cursor-pointer">
-                    <img src="<?= h(image_url($img)) ?>" alt="" loading="lazy" class="w-full h-full object-cover">
+                <button type="button" data-addon-thumb="<?= h(thumb_url($img, 800)) ?>" aria-label="Фото <?= $i + 1 ?>" class="w-14 h-14 shrink-0 rounded-lg overflow-hidden border-2 <?= $i ? 'border-transparent' : 'border-theme-accent' ?> cursor-pointer">
+                    <img src="<?= h(thumb_url($img)) ?>" alt="" loading="lazy" class="w-full h-full object-cover">
                 </button>
                 <?php endforeach; ?>
             </div>

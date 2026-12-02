@@ -126,7 +126,7 @@ $promises = [
                     <a href="<?= h(product_url($it)) ?>" class="group bg-theme-card border border-theme rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                         <span class="relative aspect-square bg-theme-subtle overflow-hidden block">
                             <?php if (!empty($it['images'])): ?>
-                                <img src="<?= h(image_url($it['images'][0])) ?>" alt="<?= h($it['name']) ?>" <?= $n === 0 ? 'fetchpriority="high"' : ($n < 4 ? '' : 'loading="lazy"') ?> class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img <?= img_src($it['images'][0], '(min-width: 1280px) 270px, (min-width: 1024px) 31vw, 47vw') ?> alt="<?= h($it['name']) ?>" <?= $n === 0 ? 'fetchpriority="high"' : ($n < 4 ? '' : 'loading="lazy"') ?> class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <?php else: ?>
                                 <span class="w-full h-full flex items-center justify-center text-5xl">📦</span>
                             <?php endif; ?>

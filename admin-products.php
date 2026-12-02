@@ -90,6 +90,7 @@ function delete_image(string $file): void
     if (is_file($path)) {
         unlink($path);
     }
+    delete_thumbs($file);
 }
 
 /** Зберігає завантажені фото, повертає [імена файлів, помилки]. */
@@ -126,6 +127,7 @@ function handle_uploads(string $slug): array
         $name = "{$slug}-" . bin2hex(random_bytes(4)) . '.' . IMAGE_TYPES[$mime];
         if (move_uploaded_file($files['tmp_name'][$i], UPLOADS_DIR . "/{$name}")) {
             $saved[] = $name;
+            make_thumbs($name); // WebP-копії для сайту одразу, щоб перший покупець не чекав
         } else {
             $errors[] = "«{$origName}»: не вдалося зберегти (перевірте права на папку uploads)";
         }
