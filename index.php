@@ -139,6 +139,10 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 <?= product_jsonld($p) ?>
 
     </script>
+    <script type="application/ld+json">
+<?= breadcrumb_jsonld($p) ?>
+
+    </script>
 
     <?= font_tags() ?>
 

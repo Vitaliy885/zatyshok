@@ -16,6 +16,19 @@ function seo_description(array $p): string
     return mb_strlen($text) > 160 ? rtrim(mb_substr($text, 0, 157)) . '…' : $text;
 }
 
+/** Хлібні крихти для Google: «zatyshok.if.ua › Каталог › Товар» замість голої адреси в результатах пошуку. */
+function breadcrumb_jsonld(array $p): string
+{
+    return json_encode([
+        '@context'        => 'https://schema.org',
+        '@type'           => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Каталог', 'item' => absolute_url(base_url())],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $p['name']],
+        ],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG);
+}
+
 /** Фото для прев'ю в месенджерах: перше не-SVG (SVG вони не показують). */
 function share_image(array $images): ?string
 {
@@ -49,6 +62,21 @@ function product_jsonld(array $p): string
     }
 
     $seller = ['@type' => 'Organization', 'name' => $cfg['shop_name']];
+
+    // Доставка для сніпета Google. Ціна — за найдешевший комплект (той, що в lowPrice/price):
+    // 0, якщо в нього «Безкоштовна доставка», інакше shipping_rate з config.php («від … грн»).
+    $cheapest = array_reduce($p['bundles'], fn($c, $b) => $c === null || (int) $b['price'] < (int) $c['price'] ? $b : $c);
+    $days = $cfg['shipping_days'] ?? [0, 0, 1, 3]; // [відправка від, до, у дорозі від, до] — у днях
+    $shipping = [
+        '@type'               => 'OfferShippingDetails',
+        'shippingRate'        => ['@type' => 'MonetaryAmount', 'value' => !empty($cheapest['free_shipping']) ? 0 : (int) ($cfg['shipping_rate'] ?? 80), 'currency' => 'UAH'],
+        'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'UA'],
+        'deliveryTime'        => [
+            '@type'        => 'ShippingDeliveryTime',
+            'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => $days[0], 'maxValue' => $days[1], 'unitCode' => 'DAY'],
+            'transitTime'  => ['@type' => 'QuantitativeValue', 'minValue' => $days[2], 'maxValue' => $days[3], 'unitCode' => 'DAY'],
+        ],
+    ];
     $returnPolicy = [
         '@type'                => 'MerchantReturnPolicy',
         'applicableCountry'    => 'UA',
@@ -67,6 +95,7 @@ function product_jsonld(array $p): string
             'url'           => $url,
             'seller'        => $seller,
             'hasMerchantReturnPolicy' => $returnPolicy,
+            'shippingDetails' => $shipping,
         ]
         : [
             '@type'         => 'Offer',
@@ -76,6 +105,7 @@ function product_jsonld(array $p): string
             'url'           => $url,
             'seller'        => $seller,
             'hasMerchantReturnPolicy' => $returnPolicy,
+            'shippingDetails' => $shipping,
         ];
 
     // Рейтинг і відгуки — лише якщо в адмінці увімкнено (Google карає за вигадані відгуки в розмітці)
