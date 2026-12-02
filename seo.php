@@ -1,5 +1,12 @@
 <?php
-// SEO: мікророзмітка товару (schema.org JSON-LD), sitemap.xml, robots.txt.
+// SEO: мікророзмітка товару (schema.org JSON-LD), sitemap.xml, robots.txt, підтвердження Google Search Console.
+
+/** Мета-тег підтвердження Google Search Console (код — Адмінка → Налаштування). Порожньо, якщо коду немає. */
+function search_console_tag(): string
+{
+    $code = (string) (read_settings()['google_site_verification'] ?? '');
+    return $code !== '' ? '<meta name="google-site-verification" content="' . h($code) . '">' . "\n" : '';
+}
 
 /** Опис товару для meta description / соцмереж: SEO-опис або перші ~160 символів підзаголовка. */
 function seo_description(array $p): string

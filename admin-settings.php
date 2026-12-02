@@ -1,15 +1,31 @@
 <?php
-// Адмінка → Налаштування: зміна пароля і пошти, прив'язаної до адмінки (для відновлення пароля).
+// Адмінка → Налаштування: зміна пароля і пошти, прив'язаної до адмінки (для відновлення пароля),
+// код підтвердження Google Search Console (виводиться мета-тегом на всіх сторінках сайту — search_console_tag()).
 
 require __DIR__ . '/admin_boot.php';
 
-$errors = ['password' => '', 'email' => ''];
+$errors = ['password' => '', 'email' => '', 'gsc' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_csrf();
     $action = (string) ($_POST['action'] ?? '');
 
-    if (!check_admin_password((string) ($_POST['current'] ?? ''))) {
+    if ($action === 'gsc') {
+        // Google Search Console: приймаємо і весь <meta …> тег з Google, і лише код з content="…"
+        $raw = trim((string) ($_POST['gsc'] ?? ''));
+        $code = preg_match('/content\s*=\s*["\']([^"\']*)["\']/i', $raw, $m) ? trim($m[1]) : $raw;
+        if ($code !== '' && !preg_match('/^[A-Za-z0-9_-]{10,100}$/', $code)) {
+            $errors['gsc'] = 'Не схоже на код Google. Вставте тег <meta name="google-site-verification" content="…"> повністю.';
+        } else {
+            with_settings(function (array $s) use ($code) {
+                $s['google_site_verification'] = $code;
+                return $s;
+            });
+            flash($code === '' ? 'Код Google Search Console видалено з сайту.' : 'Код Google Search Console додано на сайт. Тепер натисніть «Підтвердити» в Search Console.');
+            header('Location: admin-settings.php');
+            exit;
+        }
+    } elseif (!check_admin_password((string) ($_POST['current'] ?? ''))) {
         sleep(1);
         $errors[$action === 'email' ? 'email' : 'password'] = 'Невірний поточний пароль';
     } elseif ($action === 'password') {
@@ -95,6 +111,25 @@ admin_header('Налаштування', 'admin-settings.php');
             <?= $field('email', 'email', 'Пошта', $_POST['email'] ?? admin_email(), 'email') ?>
             <?= $field('password', 'current', 'Поточний пароль (для підтвердження)', '', 'current-password') ?>
             <button class="bg-stone-900 text-white rounded-lg px-4 py-2 font-semibold">Зберегти пошту</button>
+        </form>
+
+        <form method="post" class="bg-white rounded-xl shadow-sm p-5 space-y-3 md:col-span-2">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="gsc">
+            <h2 class="font-bold text-base">Google Search Console</h2>
+            <ol class="text-stone-500 list-decimal pl-5 space-y-1">
+                <li>У <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="underline">Search Console</a> додайте ресурс «Префікс URL» з адресою <code><?= h(absolute_url(base_url())) ?></code>.</li>
+                <li>Оберіть спосіб підтвердження «Тег HTML», скопіюйте тег і вставте сюди → «Зберегти».</li>
+                <li>Поверніться в Search Console і натисніть «Підтвердити». Код не видаляйте — без нього підтвердження злетить.</li>
+                <li>Далі в розділі «Файли Sitemap» додайте: <code><?= h(absolute_url(base_url() . 'sitemap.xml')) ?></code></li>
+            </ol>
+            <?= $errorLine($errors['gsc']) ?>
+            <label class="block"><span class="block text-xs font-semibold text-stone-600 mb-1">Тег або код підтвердження (порожньо — прибрати з сайту)</span>
+                <input type="text" name="gsc" value="<?= h($_POST['gsc'] ?? ($settings['google_site_verification'] ?? '')) ?>" placeholder='<meta name="google-site-verification" content="…" />' class="w-full border rounded-lg px-3 py-2 font-mono text-sm"></label>
+            <?php if (!empty($settings['google_site_verification'])): ?>
+                <p class="text-emerald-700">✓ Код є на всіх сторінках сайту.</p>
+            <?php endif; ?>
+            <button class="bg-stone-900 text-white rounded-lg px-4 py-2 font-semibold">Зберегти</button>
         </form>
     </div>
 <?php

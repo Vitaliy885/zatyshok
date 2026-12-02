@@ -117,6 +117,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
     <title><?= h($seoTitle) ?></title>
     <meta name="description" content="<?= h($seoDescription) ?>">
     <link rel="canonical" href="<?= h($canonical) ?>">
+    <?= search_console_tag() ?>
     <?= favicon_tags($theme) ?>
 
     <!-- Прев'ю в Telegram / Viber / Facebook -->
