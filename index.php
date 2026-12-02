@@ -140,9 +140,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <?= font_tags() ?>
 
     <?= stylesheet_tag() ?>
 </head>
@@ -728,7 +726,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
         <div class="max-w-5xl mx-auto space-y-2">
             <p class="font-heading font-bold text-sm text-theme-main"><?= h($cfg['shop_name']) ?> — <?= h($cfg['shop_tagline']) ?></p>
             <?php foreach ($cfg['footer_lines'] as $line): ?><p><?= h($line) ?></p><?php endforeach; ?>
-            <p class="pt-2 opacity-75">© <?= date('Y') ?> Всі права захищено.</p>
+            <p class="pt-2">© <?= date('Y') ?> Всі права захищено.</p>
         </div>
     </footer>
 

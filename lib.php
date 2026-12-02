@@ -157,6 +157,20 @@ function absolute_url(string $path): string
 }
 
 /** Тег підключення зібраного CSS. ?v=час зміни — щоб браузер не тримав стару версію після збірки. */
+/**
+ * Google Fonts без блокування показу сторінки: CSS шрифтів вантажиться як media="print" і вмикається після завантаження
+ * (до того — системний шрифт, потім заміна завдяки display=swap). Було −2 с First Contentful Paint на мобільному в PageSpeed.
+ */
+function font_tags(): string
+{
+    $url = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap';
+    return '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n"
+        . '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n"
+        . '    <link rel="preload" as="style" href="' . $url . '">' . "\n"
+        . '    <link rel="stylesheet" href="' . $url . '" media="print" onload="this.media=\'all\'">' . "\n"
+        . '    <noscript><link rel="stylesheet" href="' . $url . '"></noscript>' . "\n";
+}
+
 function stylesheet_tag(): string
 {
     $file = __DIR__ . '/assets/app.css';

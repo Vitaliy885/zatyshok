@@ -47,9 +47,7 @@ $promises = [
     <meta name="twitter:card" content="summary_large_image">
     <?php endif; ?>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <?= font_tags() ?>
 
     <?= stylesheet_tag() ?>
 </head>
@@ -117,7 +115,7 @@ $promises = [
                 <p class="text-center text-theme-muted py-16 bg-theme-card border border-theme rounded-2xl">Поки що немає товарів у продажу. Зазирніть трохи згодом!</p>
                 <?php else: ?>
                 <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
-                    <?php foreach ($items as $it):
+                    <?php foreach ($items as $n => $it):
                         // Найдешевший комплект — для «від … грн»; знижка — саме цього комплекту
                         $cheap = array_reduce($it['bundles'], fn($c, $b) => $c === null || (int) $b['price'] < (int) $c['price'] ? $b : $c);
                         $price = (int) $cheap['price'];
@@ -128,7 +126,7 @@ $promises = [
                     <a href="<?= h(product_url($it)) ?>" class="group bg-theme-card border border-theme rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                         <span class="relative aspect-square bg-theme-subtle overflow-hidden block">
                             <?php if (!empty($it['images'])): ?>
-                                <img src="<?= h(image_url($it['images'][0])) ?>" alt="<?= h($it['name']) ?>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img src="<?= h(image_url($it['images'][0])) ?>" alt="<?= h($it['name']) ?>" <?= $n === 0 ? 'fetchpriority="high"' : ($n < 4 ? '' : 'loading="lazy"') ?> class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <?php else: ?>
                                 <span class="w-full h-full flex items-center justify-center text-5xl">📦</span>
                             <?php endif; ?>
@@ -169,7 +167,7 @@ $promises = [
         <div class="max-w-6xl mx-auto space-y-2">
             <p class="font-heading font-bold text-sm text-theme-main"><?= h($cfg['shop_name']) ?> — <?= h($cfg['shop_tagline']) ?></p>
             <?php foreach ($cfg['footer_lines'] as $line): ?><p><?= h($line) ?></p><?php endforeach; ?>
-            <p class="pt-2 opacity-75">© <?= date('Y') ?> Всі права захищено.</p>
+            <p class="pt-2">© <?= date('Y') ?> Всі права захищено.</p>
         </div>
     </footer>
 </body>
