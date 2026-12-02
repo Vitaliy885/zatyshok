@@ -66,7 +66,7 @@ function product_jsonld(array $p): string
     // Доставка для сніпета Google. Ціна — за найдешевший комплект (той, що в lowPrice/price):
     // 0, якщо в нього «Безкоштовна доставка», інакше shipping_rate з config.php («від … грн»).
     $cheapest = array_reduce($p['bundles'], fn($c, $b) => $c === null || (int) $b['price'] < (int) $c['price'] ? $b : $c);
-    $days = $cfg['shipping_days'] ?? [0, 0, 1, 3]; // [відправка від, до, у дорозі від, до] — у днях
+    $days = $cfg['shipping_days'] ?? [0, 1, 1, 3]; // [відправка від, до, у дорозі від, до] — у днях; відправка 0–1: до 16:00 — того ж дня, інакше наступного (як у FAQ)
     $shipping = [
         '@type'               => 'OfferShippingDetails',
         'shippingRate'        => ['@type' => 'MonetaryAmount', 'value' => !empty($cheapest['free_shipping']) ? 0 : (int) ($cfg['shipping_rate'] ?? 80), 'currency' => 'UAH'],
