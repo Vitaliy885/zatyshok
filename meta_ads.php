@@ -12,10 +12,12 @@ function meta_pixel_id(): string
 }
 
 /**
- * Код пікселя для <head> вітрини. $events — додаткові події цієї сторінки: [['ViewContent', [...]], ...].
+ * Код пікселя для <head> вітрини — стандартний код Meta (fbevents.js вантажиться одразу, асинхронно) + події цієї
+ * сторінки. $events: [['ViewContent', [...]], ...]; PageView — завжди.
  *
- * Швидкість: скрипт Meta (fbevents.js, ~100 КБ JS) вантажиться не одразу, а після першої дії відвідувача (прокрутка,
- * дотик, клавіша) або через 5 с — щоб не псувати PageSpeed. Події до того стають у чергу fbq і не губляться.
+ * Свідоме рішення власника: дані для реклами важливіші за PageSpeed. Відкладене завантаження («після прокрутки або 5 с»)
+ * губило в статистиці Meta відвідувачів, що пішли за перші секунди, і діагностика пікселя скаржилась. Ціна — мобільний
+ * PageSpeed картки товару нижчий (у тестах LCP ~2,9 → ~5 с: скрипт Meta забирає канал у фото на повільному інтернеті).
  */
 function meta_pixel_tags(array $events = []): string
 {
@@ -27,10 +29,8 @@ function meta_pixel_tags(array $events = []): string
     foreach ($events as [$name, $params]) {
         $calls .= 'fbq("track",' . json_encode($name) . ',' . json_encode($params, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ');';
     }
-    return '<script>!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};'
-        . 'if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[]}(window);' . $calls
-        . '(()=>{let done=0;const load=()=>{if(done++)return;const s=document.createElement("script");s.async=true;'
-        . 's.src="https://connect.facebook.net/en_US/fbevents.js";document.head.appendChild(s)};'
-        . '["scroll","pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,load,{once:true,passive:true}));setTimeout(load,5000)})();'
-        . "</script>\n";
+    return "<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+        . "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+        . "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\n"
+        . $calls . "\n</script>\n";
 }
