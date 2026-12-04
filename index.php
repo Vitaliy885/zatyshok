@@ -177,9 +177,9 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
             <div class="flex items-center gap-3">
                 <?php if (!empty($p['stock_text'])): ?>
-                <div class="hidden sm:flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                <div class="hidden md:flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                    <?= h($p['stock_text']) ?>
+                    <span data-stock="<?= h($p['stock_text']) ?>"><?= h($p['stock_text']) ?></span>
                 </div>
                 <?php endif; ?>
                 <!-- Лічильник спільного замовлення: видно, лише коли в замовленні кілька товарів -->
@@ -210,8 +210,15 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                     <?= $timerbar('md:hidden') ?>
 
                     <div class="group relative overflow-hidden bg-theme-subtle aspect-square md:rounded-2xl md:shadow-xl border-0 md:border-2 border-theme flex items-center justify-center">
-                        <?php if (!empty($p['image_badges'])): ?>
-                        <div class="absolute top-3 left-3 z-20 flex flex-col items-start gap-1.5">
+                        <?php if (!empty($p['image_badges'])):
+                            // Кут для бейджів — з адмінки (BADGE_POSITIONS). Знизу — над крапками галереї й підписом на фото, щоб не перекривати їх
+                            $hasCaption = !empty($p['image_caption_left']) || !empty($p['image_caption_right']);
+                            $badgePos = $p['badges_position'] ?? 'top-left';
+                            $badgePos = isset(BADGE_POSITIONS[$badgePos]) ? $badgePos : 'top-left';
+                            [$vert, $horiz] = explode('-', $badgePos);
+                            $badgeClass = ($vert === 'top' ? 'top-3' : ($hasCaption ? 'bottom-[88px]' : 'bottom-8'))
+                                . ($horiz === 'left' ? ' left-3 items-start' : ' right-3 items-end'); ?>
+                        <div class="absolute <?= $badgeClass ?> z-20 flex flex-col gap-1.5">
                             <?php foreach ($p['image_badges'] as $i => $badge): ?>
                                 <?php if ($i === 0): ?>
                                     <span class="bg-theme-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md"><?= h($badge) ?></span>
@@ -323,6 +330,14 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                                 <span data-cro="cta">Замовити <?= h($sel['short']) ?> за <?= $money($sel['price']) ?></span>
                                 <small>без передоплати</small>
                             </a>
+
+                            <?php if (!empty($p['stock_text'])): ?>
+                            <!-- Мобільний: наявність одразу під кнопкою (на десктопі — у шапці) -->
+                            <div class="md:hidden flex items-center justify-center gap-1.5 mt-2.5 text-xs font-semibold text-emerald-700">
+                                <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-emerald-500 animate-ping"></span><span class="relative w-2 h-2 rounded-full bg-emerald-500"></span></span>
+                                <span data-stock="<?= h($p['stock_text']) ?>"><?= h($p['stock_text']) ?></span>
+                            </div>
+                            <?php endif; ?>
 
                             <?php if ($shipText !== ''): [$shipIcon, $shipBody] = $iconSplit($shipText); ?>
                             <div class="cro2-ship"><?php if ($shipIcon): ?><span><?= h($shipIcon) ?></span><?php endif; ?><span><?= fmt($shipBody) ?></span></div>
@@ -999,6 +1014,27 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
             const viewed = (store.get(VIEWED_KEY, []) || []).filter(s => s !== PRODUCT_SLUG && CATALOG[s]);
             store.set(VIEWED_KEY, [PRODUCT_SLUG, ...viewed].slice(0, 6));
 
+            // «Залишилось N шт.» — після замовлення цифра зменшується в цього покупця (у його браузері) на кількість
+            // куплених штук. Іншим відвідувачам — як в адмінці. Не менше 1; текст без цифри не змінюється.
+            const BOUGHT_KEY = 'stock_bought';
+            const bought = store.get(BOUGHT_KEY, {}) || {};
+            const applyStock = () => {
+                const n = +bought[PRODUCT_SLUG] || 0;
+                if (!n) return;
+                document.querySelectorAll('[data-stock]').forEach(el => {
+                    el.textContent = el.dataset.stock.replace(/\d+/, m => Math.max(1, +m - n));
+                });
+            };
+            const rememberBought = (lines) => {
+                lines.forEach(({ slug, bundle }) => {
+                    const title = CATALOG[slug]?.bundles[bundle]?.title || '';
+                    bought[slug] = (+bought[slug] || 0) + (parseInt(title, 10) || 1); // «2 шт. — …» → 2
+                });
+                store.set(BOUGHT_KEY, bought);
+                applyStock();
+            };
+            applyStock();
+
             function addToOrder(slug) {
                 if (selectedRadio()) upsertLine(PRODUCT_SLUG, Number(selectedRadio().value)); // поточний товар — теж у замовленні
                 if (!cart.some(l => l.slug === slug)) cart.push({ slug, bundle: CATALOG[slug].default });
@@ -1462,6 +1498,9 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                     document.getElementById('modal-total').textContent = data.price + ' грн';
                     document.getElementById('modal-delivery').textContent = deliveryText(data.free_shipping);
                     successModal.classList.replace('hidden', 'flex');
+
+                    // До очищення форми й кошика: цей товар з обраним комплектом + товари з інших сторінок
+                    rememberBought([{ slug: PRODUCT_SLUG, bundle: +selectedRadio.value }, ...otherLines()]);
 
                     checkoutForm.reset();
                     document.querySelectorAll('input[name="addons[]"]').forEach(a => a.dispatchEvent(new Event('change')));

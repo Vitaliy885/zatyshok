@@ -193,6 +193,14 @@ function stylesheet_tag(bool $inline = false): string
  * Кольори тем для місць, де CSS-змінні не працюють: favicon, рядок браузера на телефоні, HTML-листи.
  * Мають збігатися з :root / [data-theme="..."] у assets/src.css.
  */
+/** Де на фото товару показувати бейджі («🔥 Хіт сезону» тощо): ключ зберігається в товарі (badges_position). */
+const BADGE_POSITIONS = [
+    'top-left'     => 'Зверху зліва',
+    'top-right'    => 'Зверху справа',
+    'bottom-left'  => 'Знизу зліва',
+    'bottom-right' => 'Знизу справа',
+];
+
 const THEME_PALETTE = [
     'default' => ['bg' => '#FAF7F2', 'card' => '#FFFFFF', 'subtle' => '#F2ECE1', 'primary' => '#1B4332', 'accent' => '#C1121F',
                   'accent_soft' => '#FFF1F2', 'text' => '#1F2421', 'muted' => '#5C6660', 'border' => '#E5DEC9'],

@@ -37,7 +37,7 @@ $REPEATERS = [
 ];
 $TEXT_FIELDS = ['name', 'slug', 'theme', 'seo_title', 'seo_description', 'banner', 'stock_text',
     'image_caption_left', 'image_caption_right', 'rating', 'rating_count', 'title', 'title_accent', 'subtitle',
-    'benefits_title', 'benefits_subtitle', 'specs_note', 'reviews_subtitle', 'promo_label', 'unit_hint', 'gallery_title', 'ship_text'];
+    'benefits_title', 'benefits_subtitle', 'specs_note', 'reviews_subtitle', 'promo_label', 'unit_hint', 'gallery_title', 'ship_text', 'badges_position'];
 $LINE_FIELDS = ['image_badges', 'chips', 'trust_badges', 'safe_points'];
 
 function empty_product(): array
@@ -256,6 +256,9 @@ if ($action === 'save') {
     $product['slug'] = unique_slug($product['slug'], $all, $product['id']);
     if (!isset(config()['themes'][$product['theme']])) {
         $product['theme'] = 'default';
+    }
+    if (!isset(BADGE_POSITIONS[$product['badges_position']])) {
+        $product['badges_position'] = 'top-left';
     }
     foreach ($product['bundles'] as $i => $b) {
         if ($b['title'] === '' || (int) $b['price'] <= 0) {
@@ -490,7 +493,16 @@ if (isset($_GET['edit']) || isset($_GET['new']) || $formErrors) {
                 <span class="block text-xs text-stone-400 mt-1">JPG, PNG, WEBP. Найкраще квадратні, від 1000×1000 px. Сервер приймає до <?= h(ini_get('upload_max_filesize')) ?> на файл.</span>
             </label>
             <div class="grid md:grid-cols-2 gap-3">
-                <?= $textarea('image_badges', 'Бейджі на фото', 'Кожен з нового рядка. Перший — яскравий', 2) ?>
+                <div class="space-y-3">
+                    <?= $textarea('image_badges', 'Бейджі на фото', 'Кожен з нового рядка. Перший — яскравий', 2) ?>
+                    <label class="block"><span class="block text-xs font-semibold text-stone-600 mb-1">Де показувати бейджі</span>
+                        <select name="badges_position" class="w-full border rounded-lg px-3 py-2">
+                            <?php foreach (BADGE_POSITIONS as $key => $label): ?>
+                                <option value="<?= h($key) ?>" <?= ($p['badges_position'] ?? 'top-left') === $key ? 'selected' : '' ?>><?= h($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <span class="block text-xs text-stone-400 mt-1">Оберіть кут, де бейджі не закривають текст на фото</span></label>
+                </div>
                 <div class="space-y-3">
                     <?= $input('image_caption_left', 'Підпис на фото зліва', '', '✨ Тепле біле світло') ?>
                     <?= $input('image_caption_right', 'Підпис на фото справа', '', '10 будиночків • 2 метри') ?>
