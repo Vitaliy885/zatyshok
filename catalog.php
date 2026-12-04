@@ -34,6 +34,7 @@ $promises = [
     <meta name="description" content="<?= h($description) ?>">
     <link rel="canonical" href="<?= h($canonical) ?>">
     <?= search_console_tag() ?>
+    <?= meta_pixel_tags() ?>
     <?= favicon_tags() ?>
 
     <meta property="og:type" content="website">

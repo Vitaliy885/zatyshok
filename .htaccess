@@ -2,7 +2,7 @@ DirectoryIndex index.php
 Options -Indexes
 
 # Службові файли недоступні напряму
-<FilesMatch "^(config|lib|admin_boot|seo|mail_templates|catalog)\.php$|^(package(-lock)?\.json|tailwind\.config\.js)$">
+<FilesMatch "^(config|lib|admin_boot|seo|meta_ads|mail_templates|catalog)\.php$|^(package(-lock)?\.json|tailwind\.config\.js)$">
     Require all denied
 </FilesMatch>
 

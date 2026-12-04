@@ -3,6 +3,7 @@
 
 require __DIR__ . '/lib.php';
 require __DIR__ . '/seo.php';
+require __DIR__ . '/meta_ads.php';
 
 $cfg = config();
 
@@ -92,6 +93,7 @@ foreach (read_products() as $cp) {
         continue;
     }
     $catalog[$cp['slug']] = [
+        'id'      => $cp['id'], // для подій Meta Pixel (content_ids)
         'name'    => $cp['name'],
         'url'     => product_url($cp),
         'image'   => !empty($cp['images']) ? thumb_url($cp['images'][0]) : null,
@@ -118,6 +120,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
     <meta name="description" content="<?= h($seoDescription) ?>">
     <link rel="canonical" href="<?= h($canonical) ?>">
     <?= search_console_tag() ?>
+    <?= meta_pixel_tags([['ViewContent', ['content_ids' => [$p['id']], 'content_type' => 'product', 'content_name' => $p['name'], 'value' => (int) $sel['price'], 'currency' => 'UAH']]]) ?>
     <?= favicon_tags($theme) ?>
 
     <!-- Прев'ю в Telegram / Viber / Facebook -->
@@ -1417,6 +1420,18 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
             const successModal = document.getElementById('success-modal');
             const defaultFormError = formError.textContent.trim();
 
+            // Meta Pixel (якщо ID вказано в Адмінка → Налаштування; інакше fbq немає і нічого не відбувається)
+            const pixel = (...args) => window.fbq && window.fbq(...args);
+            const pixelItem = ({ slug, bundle }) => ({
+                id: CATALOG[slug]?.id || slug,
+                quantity: parseInt(CATALOG[slug]?.bundles[bundle]?.title, 10) || 1, // «2 шт. — …» → 2
+            });
+            // Почали оформлення — перший дотик до форми замовлення (раз за відвідування сторінки)
+            checkoutForm.addEventListener('focusin', () => {
+                const r = document.querySelector('input[name="bundle"]:checked');
+                pixel('track', 'InitiateCheckout', { content_ids: [CATALOG[PRODUCT_SLUG]?.id], content_type: 'product', value: +(r?.dataset.price || 0), currency: 'UAH' });
+            }, { once: true });
+
             function showFormError(message) {
                 formError.textContent = message || defaultFormError;
                 formError.classList.remove('hidden');
@@ -1500,7 +1515,16 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                     successModal.classList.replace('hidden', 'flex');
 
                     // До очищення форми й кошика: цей товар з обраним комплектом + товари з інших сторінок
-                    rememberBought([{ slug: PRODUCT_SLUG, bundle: +selectedRadio.value }, ...otherLines()]);
+                    const orderLines = [{ slug: PRODUCT_SLUG, bundle: +selectedRadio.value }, ...otherLines()];
+                    rememberBought(orderLines);
+
+                    // Покупка для Meta: сума з відповіді сервера (з додатковими товарами); eventID — номер замовлення
+                    const contents = [...orderLines.map(pixelItem),
+                        ...[...document.querySelectorAll('.addon-card:not(.hidden) input[name="addons[]"]:checked')].map(a => ({ id: a.value, quantity: 1 }))];
+                    pixel('track', 'Purchase', {
+                        value: +data.price, currency: 'UAH', content_type: 'product',
+                        content_ids: contents.map(c => c.id), contents, num_items: contents.reduce((n, c) => n + c.quantity, 0),
+                    }, { eventID: 'order-' + String(data.order_id).replace(/\D/g, '') });
 
                     checkoutForm.reset();
                     document.querySelectorAll('input[name="addons[]"]').forEach(a => a.dispatchEvent(new Event('change')));

@@ -1,10 +1,11 @@
 <?php
 // Адмінка → Налаштування: зміна пароля і пошти, прив'язаної до адмінки (для відновлення пароля),
-// код підтвердження Google Search Console (виводиться мета-тегом на всіх сторінках сайту — search_console_tag()).
+// код підтвердження Google Search Console (виводиться мета-тегом на всіх сторінках сайту — search_console_tag()),
+// ID Meta Pixel для реклами Facebook / Instagram (meta_pixel_tags() у meta_ads.php).
 
 require __DIR__ . '/admin_boot.php';
 
-$errors = ['password' => '', 'email' => '', 'gsc' => ''];
+$errors = ['password' => '', 'email' => '', 'gsc' => '', 'pixel' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_csrf();
@@ -22,6 +23,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 return $s;
             });
             flash($code === '' ? 'Код Google Search Console видалено з сайту.' : 'Код Google Search Console додано на сайт. Тепер натисніть «Підтвердити» в Search Console.');
+            header('Location: admin-settings.php');
+            exit;
+        }
+    } elseif ($action === 'pixel') {
+        // Meta Pixel: приймаємо і сам ID (лише цифри), і весь код пікселя з Events Manager — ID беремо з fbq('init', '…')
+        $raw = trim((string) ($_POST['pixel'] ?? ''));
+        $id = preg_match('/fbq\(\s*[\'"]init[\'"]\s*,\s*[\'"](\d+)[\'"]/', $raw, $m) ? $m[1] : preg_replace('/\s+/', '', $raw);
+        if ($id !== '' && !preg_match('/^\d{10,20}$/', $id)) {
+            $errors['pixel'] = 'ID пікселя — це 15–16 цифр. Скопіюйте його в Events Manager → ваш піксель (або вставте весь код пікселя).';
+        } else {
+            with_settings(function (array $s) use ($id) {
+                $s['meta_pixel_id'] = $id;
+                return $s;
+            });
+            flash($id === '' ? 'Піксель Meta прибрано з сайту.' : "Піксель Meta {$id} додано на сайт.");
             header('Location: admin-settings.php');
             exit;
         }
@@ -128,6 +144,24 @@ admin_header('Налаштування', 'admin-settings.php');
                 <input type="text" name="gsc" value="<?= h($_POST['gsc'] ?? ($settings['google_site_verification'] ?? '')) ?>" placeholder='<meta name="google-site-verification" content="…" />' class="w-full border rounded-lg px-3 py-2 font-mono text-sm"></label>
             <?php if (!empty($settings['google_site_verification'])): ?>
                 <p class="text-emerald-700">✓ Код є на всіх сторінках сайту.</p>
+            <?php endif; ?>
+            <button class="bg-stone-900 text-white rounded-lg px-4 py-2 font-semibold">Зберегти</button>
+        </form>
+
+        <form method="post" class="bg-white rounded-xl shadow-sm p-5 space-y-3 md:col-span-2">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="pixel">
+            <h2 class="font-bold text-base">Meta Pixel (реклама Facebook / Instagram)</h2>
+            <p class="text-stone-500">
+                Вставте ID пікселя з <a href="https://business.facebook.com/events_manager2" target="_blank" rel="noopener" class="underline">Events Manager</a>
+                (15–16 цифр) або весь код пікселя — ID візьметься з нього. Піксель з'явиться на всіх сторінках магазину й сам надсилатиме події:
+                перегляд сторінки, перегляд товару, початок оформлення і покупку (із сумою замовлення).
+            </p>
+            <?= $errorLine($errors['pixel']) ?>
+            <label class="block"><span class="block text-xs font-semibold text-stone-600 mb-1">ID пікселя (порожньо — прибрати з сайту)</span>
+                <input type="text" name="pixel" value="<?= h($_POST['pixel'] ?? ($settings['meta_pixel_id'] ?? '')) ?>" placeholder="123456789012345" class="w-full border rounded-lg px-3 py-2 font-mono text-sm"></label>
+            <?php if (!empty($settings['meta_pixel_id'])): ?>
+                <p class="text-emerald-700">✓ Піксель є на всіх сторінках магазину. Перевірити: розширення Meta Pixel Helper у Chrome або Events Manager → «Тестування подій».</p>
             <?php endif; ?>
             <button class="bg-stone-900 text-white rounded-lg px-4 py-2 font-semibold">Зберегти</button>
         </form>
