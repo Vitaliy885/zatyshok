@@ -146,7 +146,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
     <?= font_tags() ?>
 
-    <?= stylesheet_tag() ?>
+    <?= stylesheet_tag(inline: true) ?>
 </head>
 <body class="storefront antialiased pb-20 md:pb-0 selection:bg-amber-200 selection:text-stone-900">
 
@@ -227,7 +227,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
                             <div id="gallery" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth cursor-zoom-in">
                                 <?php foreach ($images as $i => $img): ?>
                                     <img <?= img_src($img, '(min-width: 768px) 470px, 100vw') ?> alt="<?= h($p['name']) ?><?= $i ? ' — фото ' . ($i + 1) : '' ?>"
-                                         class="w-full h-full object-cover shrink-0 snap-center snap-always" draggable="false" <?= $i ? 'loading="lazy"' : '' ?>>
+                                         class="w-full h-full object-cover shrink-0 snap-center snap-always" draggable="false" <?= $i ? 'loading="lazy"' : 'fetchpriority="high"' ?>>
                                 <?php endforeach; ?>
                             </div>
 

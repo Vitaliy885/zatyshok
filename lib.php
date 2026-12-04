@@ -171,9 +171,17 @@ function font_tags(): string
         . '    <noscript><link rel="stylesheet" href="' . $url . '"></noscript>' . "\n";
 }
 
-function stylesheet_tag(): string
+/**
+ * Стилі сайту. $inline — вписати app.css прямо в HTML (вітрина: PageSpeed «render-blocking requests» — без окремого
+ * запиту за CSS сторінка малюється на ~150 мс раніше; HTML хостинг стискає gzip, тож +~9 КБ). Адмінка — звичайним <link>.
+ * У app.css немає url(…) з відносними шляхами, тож вбудовувати безпечно.
+ */
+function stylesheet_tag(bool $inline = false): string
 {
     $file = __DIR__ . '/assets/app.css';
+    if ($inline && is_file($file)) {
+        return '<style>' . str_replace('</style', '<\/style', file_get_contents($file)) . '</style>';
+    }
     $v = is_file($file) ? filemtime($file) : 0;
     return '<link rel="stylesheet" href="' . h(base_url() . "assets/app.css?v={$v}") . '">';
 }

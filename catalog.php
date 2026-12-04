@@ -62,7 +62,7 @@ $promises = [
 
     <?= font_tags() ?>
 
-    <?= stylesheet_tag() ?>
+    <?= stylesheet_tag(inline: true) ?>
 </head>
 <body class="storefront antialiased selection:bg-amber-200 selection:text-stone-900 min-h-screen flex flex-col">
 
