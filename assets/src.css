@@ -75,14 +75,27 @@
 .border-theme-accent { border-color: var(--accent-color); }
 .accent-theme { accent-color: var(--accent-color); }
 
-/* Пульсуюче кільце навколо кнопок «Замовити». Перша тінь — постійна тінь самої кнопки (--pulse-base), друга — кільце */
-@keyframes pulseShadow {
-    0% { box-shadow: var(--pulse-base, 0 0 0 0 transparent), 0 0 0 0 color-mix(in srgb, var(--cro-red) 45%, transparent); }
-    70% { box-shadow: var(--pulse-base, 0 0 0 0 transparent), 0 0 0 12px transparent; }
-    100% { box-shadow: var(--pulse-base, 0 0 0 0 transparent), 0 0 0 0 transparent; }
+/* Пульсуюче кільце навколо кнопок «Замовити». Кільце — окремий шар (::after) з нерухомою тінню, анімуються лише
+   transform і opacity: це робить відеокарта, без перемальовування сторінки щокадру (раніше анімувався box-shadow —
+   PageSpeed: «non-composited animations», зайва робота процесора на телефоні). Постійна тінь кнопки — у її власних стилях. */
+@keyframes ctaPulse {
+    0% { opacity: 0; transform: scale(1); }
+    10% { opacity: 1; transform: scale(1.005); }
+    70% { opacity: 0; transform: scale(1.04, 1.2); }
+    100% { opacity: 0; transform: scale(1.04, 1.2); }
 }
-.btn-cta-pulse { animation: pulseShadow 2.2s infinite; }
-@media (prefers-reduced-motion: reduce) { .btn-cta-pulse { animation: none; } }
+.btn-cta-pulse { position: relative; }
+.btn-cta-pulse::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--cro-red) 45%, transparent);
+    animation: ctaPulse 2.2s infinite; will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) { .btn-cta-pulse::after { animation: none; display: none; } }
+
+/* Секції нижче першого екрана: браузер не рахує й не малює їх, доки до них не догорнули (PageSpeed: перше
+   компонування довгої сторінки на телефоні займало ~0,7 с і затримувало показ фото). auto 700px — орієнтовна
+   висота до першого показу, далі браузер пам'ятає справжню. Не для секцій з формою/випадаючими списками. */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

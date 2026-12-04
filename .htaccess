@@ -12,10 +12,11 @@ Options -Indexes
 </Files>
 
 # Кеш у браузері на рік для фото й стилів (PageSpeed: «efficient cache policy»). Безпечно, бо адреса змінюється разом із файлом:
-# фото з адмінки отримують випадковий суфікс (slug-1a2b3c4d.jpg), а app.css підключається з ?v=<час зміни>.
+# фото з адмінки отримують випадковий суфікс (slug-1a2b3c4d.jpg), а app.css підключається з ?v=<час зміни>,
+# шрифти мають версію в імені (inter-v20-cyrillic.woff2).
 # Іконки (favicon*, apple-touch-icon*) без версії в адресі — їх не чіпаємо. Хостинг на LiteSpeed: без <If>, лише FilesMatch.
 <IfModule mod_headers.c>
-    <FilesMatch "^(?!favicon|apple-touch-icon).+\.(jpe?g|png|webp|gif|svg|avif|css)$">
+    <FilesMatch "^(?!favicon|apple-touch-icon).+\.(jpe?g|png|webp|gif|svg|avif|css|woff2)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 </IfModule>

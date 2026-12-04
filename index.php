@@ -341,7 +341,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
         <?php if (!empty($p['benefits'])): ?>
         <!-- 3. ПЕРЕВАГИ -->
-        <section class="py-10 px-4 bg-theme-subtle border-y border-theme">
+        <section class="cv-auto py-10 px-4 bg-theme-subtle border-y border-theme">
             <div class="max-w-5xl mx-auto">
                 <div class="text-center max-w-xl mx-auto mb-8">
                     <h2 class="font-heading font-bold text-2xl sm:text-3xl"><?= h($p['benefits_title'] ?: 'Чому обирають нас?') ?></h2>
@@ -365,7 +365,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
         <?php if (!empty($p['specs'])): ?>
         <!-- 4. ХАРАКТЕРИСТИКИ -->
-        <section class="py-10 px-4">
+        <section class="cv-auto py-10 px-4">
             <div class="max-w-3xl mx-auto">
                 <h2 class="font-heading font-bold text-2xl sm:text-3xl text-center mb-6">Характеристики та комплектація</h2>
 
@@ -391,7 +391,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
         <?php if (count($images) > 1): ?>
         <!-- 4а. ГАЛЕРЕЯ «ЯК ВИГЛЯДАЄ ВДОМА» (ті самі фото, що в #gallery; клік — на весь екран) -->
-        <section id="cro2-gal">
+        <section id="cro2-gal" class="cv-auto">
             <div class="in">
                 <h2 class="font-heading"><?= h($galleryTitle) ?></h2>
                 <p class="sub">Натисніть на фото, щоб збільшити</p>
@@ -408,7 +408,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
         <?php if (!empty($p['reviews'])): ?>
         <!-- 5. ВІДГУКИ -->
-        <section class="py-10 px-4 bg-theme-subtle border-y border-theme">
+        <section class="cv-auto py-10 px-4 bg-theme-subtle border-y border-theme">
             <div class="max-w-5xl mx-auto">
                 <div class="text-center mb-8">
                     <h2 class="font-heading font-bold text-2xl sm:text-3xl">Реальні відгуки наших покупців</h2>
@@ -444,7 +444,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
         <?php endif; ?>
 
         <!-- 6. ЯК МИ ПРАЦЮЄМО -->
-        <section class="py-10 px-4">
+        <section class="cv-auto py-10 px-4">
             <div class="max-w-4xl mx-auto">
                 <h2 class="font-heading font-bold text-2xl sm:text-3xl text-center mb-8">Доставка та оплата без ризиків</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -665,7 +665,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
         <?php if ($related): ?>
         <!-- 8. З ЦИМ ТОВАРОМ ТАКОЖ КУПУЮТЬ -->
-        <section class="py-10 px-4">
+        <section class="cv-auto py-10 px-4">
             <div class="max-w-5xl mx-auto">
                 <h2 class="font-heading font-bold text-2xl sm:text-3xl text-center mb-6">З цим товаром також купують</h2>
                 <div class="grid grid-cols-2 <?= count($related) >= 3 ? 'md:grid-cols-3' : '' ?> <?= count($related) >= 4 ? 'lg:grid-cols-4' : '' ?> gap-3 sm:gap-4 <?= count($related) < 3 ? 'max-w-xl mx-auto' : '' ?>">
@@ -707,7 +707,7 @@ $hasOwnAddons = (bool) array_filter($allAddons, fn($a) => in_array($p['slug'], $
 
         <?php if (!empty($p['faq'])): ?>
         <!-- 9. FAQ -->
-        <section class="py-10 px-4">
+        <section class="cv-auto py-10 px-4">
             <div class="max-w-3xl mx-auto">
                 <h2 class="font-heading font-bold text-2xl sm:text-3xl text-center mb-6">Відповіді на часті запитання</h2>
                 <div class="space-y-3">

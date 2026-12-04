@@ -158,17 +158,20 @@ function absolute_url(string $path): string
 
 /** Тег підключення зібраного CSS. ?v=час зміни — щоб браузер не тримав стару версію після збірки. */
 /**
- * Google Fonts без блокування показу сторінки: CSS шрифтів вантажиться як media="print" і вмикається після завантаження
- * (до того — системний шрифт, потім заміна завдяки display=swap). Було −2 с First Contentful Paint на мобільному в PageSpeed.
+ * Шрифти Inter і Montserrat — з нашого ж сайту (assets/fonts), не з Google Fonts: на мобільному з'єднання з двома
+ * сторонніми серверами (fonts.googleapis.com → fonts.gstatic.com) затримувало першу відмальовку на ~2,5 с у PageSpeed.
+ * @font-face вбудовуються в HTML (без окремого запиту); font-display: swap — текст одразу системним шрифтом, потім заміна.
+ * Файли — змінні шрифти, по одному на набір символів (усі товщини в одному); браузер вантажить лише ті набори,
+ * символи яких є на сторінці (unicode-range). Оновити/додати товщини: див. README → «Шрифти».
  */
 function font_tags(): string
 {
-    $url = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap';
-    return '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n"
-        . '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n"
-        . '    <link rel="preload" as="style" href="' . $url . '">' . "\n"
-        . '    <link rel="stylesheet" href="' . $url . '" media="print" onload="this.media=\'all\'">' . "\n"
-        . '    <noscript><link rel="stylesheet" href="' . $url . '"></noscript>' . "\n";
+    $css = @file_get_contents(__DIR__ . '/assets/fonts/fonts.css');
+    if ($css === false) {
+        return '';
+    }
+    $css = str_replace('src:url(', 'src:url(' . base_url() . 'assets/fonts/', trim($css));
+    return '<style>' . $css . '</style>' . "\n";
 }
 
 /**
