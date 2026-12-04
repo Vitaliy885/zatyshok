@@ -53,7 +53,8 @@ function product_jsonld(array $p): string
         '@type'       => 'Product',
         'name'        => trim($p['title'] . ' ' . ($p['title_accent'] ?? '')) ?: $p['name'],
         'description' => seo_description($p),
-        'sku'         => $p['slug'],
+        // Внутрішній id: короткий, латиницею й не змінюється з адресою (slug буває задовгим для Google)
+        'sku'         => $p['id'] ?: $p['slug'],
         'url'         => $url,
         'brand'       => ['@type' => 'Brand', 'name' => $cfg['shop_name']],
     ];
@@ -83,6 +84,10 @@ function product_jsonld(array $p): string
         'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
         'merchantReturnDays'   => (int) ($cfg['return_days'] ?? 14),
         'returnMethod'         => 'https://schema.org/ReturnByMail',
+        // Хто платить за зворотну доставку: 'customer' (покупець, за замовчуванням) або 'free' (магазин)
+        'returnFees'           => ($cfg['return_fees'] ?? 'customer') === 'free'
+            ? 'https://schema.org/FreeReturn'
+            : 'https://schema.org/ReturnFeesCustomerResponsibility',
     ];
     $data['offers'] = count($prices) > 1
         ? [
